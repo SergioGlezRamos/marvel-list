@@ -10,7 +10,7 @@ import com.marvellist.ui.main.MainViewModel
 
 @Suppress("UNCHECKED_CAST")
 class ViewModelFactory constructor(private val context: Context): ViewModelProvider.Factory {
-  override fun <T : ViewModel?> create(modelClass: Class<T>): T {
+  override fun <T : ViewModel> create(modelClass: Class<T>): T {
     return when {
         modelClass.isAssignableFrom(MainViewModel::class.java) -> {
           MainViewModel(context) as T
