@@ -1,5 +1,5 @@
 plugins {
-    id 'java-library'
+    `java-library`
     alias(libs.plugins.kotlin.jvm)
 }
 
@@ -9,5 +9,5 @@ java {
 }
 
 dependencies {
-    implementation libs.kotlinx.coroutines.core
+    implementation(libs.kotlinx.coroutines.core)
 }

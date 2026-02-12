@@ -7,6 +7,6 @@ plugins {
     alias(libs.plugins.navigation.safeargs) apply false
 }
 
-tasks.register('clean', Delete) {
-    delete rootProject.layout.buildDirectory
+tasks.register<Delete>("clean") {
+    delete(rootProject.layout.buildDirectory)
 }
