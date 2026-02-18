@@ -8,6 +8,7 @@ android {
 
     defaultConfig {
         minSdk = 26
+        buildConfigField("String", "URL_MARVEL", "\"https://gateway.marvel.com:443/\"")
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -26,16 +27,6 @@ android {
 
     buildFeatures {
         buildConfig = true
-    }
-
-    flavorDimensions += "brand"
-
-    productFlavors {
-        create("dev") {
-            dimension = "brand"
-            buildConfigField("Boolean", "IGNORE_SECURE_HTTP", "true")
-            buildConfigField("String", "URL_MARVEL", "\"https://gateway.marvel.com:443/\"")
-        }
     }
 
     packaging {
