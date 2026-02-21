@@ -10,7 +10,6 @@ import com.marvellist.data.BuildConfig
 import com.marvellist.data.HTTP_ERROR_CODES_START
 import com.marvellist.data.PUBLIC_API_KEY
 import com.marvellist.data.TIMEOUT_RETROFIT
-import com.marvellist.data.net.CoroutineCallAdapterFactoryNullSupport
 import com.marvellist.data.net.MarvelAPI
 import com.marvellist.data.net.model.*
 import com.marvellist.data.utils.getHash
@@ -48,7 +47,6 @@ class ApiMarvelRepository(private val context: Context,
         val ts = Calendar.getInstance().timeInMillis.toString()
         val hash = getHash(ts)
         return marvelApi.getCharacterById(charactersRequest.id,ts, PUBLIC_API_KEY,hash)
-            .await()
             .toDomainModel()
     }
 
@@ -56,7 +54,6 @@ class ApiMarvelRepository(private val context: Context,
         val ts = Calendar.getInstance().timeInMillis.toString()
         val hash = getHash(ts)
         return marvelApi.getCharacterList(ts,PUBLIC_API_KEY,hash, characterListRequest.limit, characterListRequest.offset)
-            .await()
             .toDomainModel()
     }
 
@@ -64,7 +61,6 @@ class ApiMarvelRepository(private val context: Context,
         val ts = Calendar.getInstance().timeInMillis.toString()
         val hash = getHash(ts)
         return marvelApi.getElementByCharacterId(elementRequest.id, elementRequest.elementType,ts,PUBLIC_API_KEY,hash, elementRequest.offset)
-            .await()
             .toDomainModel()
     }
 
@@ -104,7 +100,6 @@ class ApiMarvelRepository(private val context: Context,
             .baseUrl(BuildConfig.URL_MARVEL)
             .addConverterFactory(ScalarsConverterFactory.create())
             .addConverterFactory(GsonConverterFactory.create(createGson()))
-            .addCallAdapterFactory(CoroutineCallAdapterFactoryNullSupport.invoke())
             .client(createHttpClient())
             .build()
     }
