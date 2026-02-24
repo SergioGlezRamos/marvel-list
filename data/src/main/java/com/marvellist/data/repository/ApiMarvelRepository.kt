@@ -4,8 +4,6 @@ import android.content.Context
 import android.util.Log
 import com.marvellist.domain.manager.NetworkManager
 import com.marvellist.domain.repository.MarvelRepository
-import com.google.gson.Gson
-import com.google.gson.GsonBuilder
 import com.marvellist.data.BuildConfig
 import com.marvellist.data.HTTP_ERROR_CODES_START
 import com.marvellist.data.PUBLIC_API_KEY
@@ -15,13 +13,14 @@ import com.marvellist.data.net.model.*
 import com.marvellist.data.utils.getHash
 import com.marvellist.domain.exception.*
 import com.marvellist.domain.model.*
+import kotlinx.serialization.json.Json
 import okhttp3.Interceptor
+import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.HttpException
 import retrofit2.Retrofit
-import retrofit2.converter.gson.GsonConverterFactory
-import retrofit2.converter.scalars.ScalarsConverterFactory
+import retrofit2.converter.kotlinx.serialization.asConverterFactory
 import java.net.SocketTimeoutException
 import java.net.UnknownHostException
 import java.util.*
@@ -98,17 +97,16 @@ class ApiMarvelRepository(private val context: Context,
     private fun createRetrofit(): Retrofit {
         return Retrofit.Builder()
             .baseUrl(BuildConfig.URL_MARVEL)
-            .addConverterFactory(ScalarsConverterFactory.create())
-            .addConverterFactory(GsonConverterFactory.create(createGson()))
+            .addConverterFactory(createJson().asConverterFactory("application/json".toMediaType()))
             .client(createHttpClient())
             .build()
     }
 
-    private fun createGson(): Gson {
-        return GsonBuilder()
-            .setPrettyPrinting()
-            .disableHtmlEscaping()
-            .serializeNulls().create()
+    private fun createJson(): Json {
+        return Json {
+            ignoreUnknownKeys = true
+            explicitNulls = false
+        }
     }
 
     @Throws(Throwable::class)

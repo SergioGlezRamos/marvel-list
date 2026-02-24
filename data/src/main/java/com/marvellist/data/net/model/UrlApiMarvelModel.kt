@@ -1,10 +1,9 @@
 package com.marvellist.data.net.model
 
-import com.google.gson.annotations.SerializedName
+import kotlinx.serialization.Serializable
 
+@Serializable
 class UrlApiMarvelModel(
-    @SerializedName("type")
     val type: String?,
-    @SerializedName("url")
     val url: String?
 )

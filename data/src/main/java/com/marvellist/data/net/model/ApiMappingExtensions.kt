@@ -45,7 +45,7 @@ fun CharacterApiMarvelModel.toDomainModel(): CharacterModel {
         name = name,
         description = description,
         modified = modified,
-        thumbnail = thumbnail,
+        thumbnail = thumbnail?.toDomainModel(),
         resourceURI = resourceURI,
         comics = comics?.toComicDomainModel(),
         series = series?.toSerieDomainModel(),
@@ -148,5 +148,12 @@ fun ElementDetailApiMarvelModel.toDomainModel(): ElementModel =
         id = id,
         title = title,
         description = description,
-        thumbnail = thumbnail
+        thumbnail = thumbnail?.toDomainModel()
+    )
+
+
+fun ThumbnailApiMarvelModel.toDomainModel(): ThumbnailModel =
+    ThumbnailModel(
+        path = path,
+        extension = extension
     )
