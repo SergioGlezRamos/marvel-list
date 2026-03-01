@@ -9,7 +9,7 @@ android {
 
     defaultConfig {
         minSdk = 26
-        buildConfigField("String", "URL_MARVEL", "\"https://gateway.marvel.com:443/\"")
+        buildConfigField("String", "SUPERHERO_API_URL", "\"https://akabab.github.io/superhero-api/api/\"")
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

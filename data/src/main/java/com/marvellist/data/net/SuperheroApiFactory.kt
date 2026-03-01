@@ -1,0 +1,83 @@
+package com.marvellist.data.net
+
+import com.marvellist.data.BuildConfig
+import com.marvellist.domain.exception.ErrorHandler
+import com.marvellist.domain.exception.HostException
+import com.marvellist.domain.exception.NoInternetException
+import com.marvellist.domain.exception.TimeoutException
+import com.marvellist.domain.manager.NetworkManager
+import kotlinx.serialization.json.Json
+import okhttp3.Interceptor
+import okhttp3.MediaType.Companion.toMediaType
+import okhttp3.OkHttpClient
+import okhttp3.logging.HttpLoggingInterceptor
+import retrofit2.Retrofit
+import retrofit2.converter.kotlinx.serialization.asConverterFactory
+import retrofit2.create
+import java.net.SocketTimeoutException
+import java.net.UnknownHostException
+import java.util.concurrent.TimeUnit
+
+private const val TIMEOUT_SECONDS = 30L
+
+class SuperheroApiFactory(
+    private val networkManager: NetworkManager,
+    private val errorHandler: ErrorHandler
+) {
+
+    fun create(baseUrl: String = BuildConfig.SUPERHERO_API_URL): SuperheroApi {
+        return Retrofit.Builder()
+            .baseUrl(baseUrl)
+            .addConverterFactory(createJson().asConverterFactory("application/json".toMediaType()))
+            .client(createHttpClient())
+            .build()
+            .create()
+    }
+
+    private fun createJson(): Json {
+        return Json {
+            ignoreUnknownKeys = true
+            explicitNulls = false
+        }
+    }
+
+    private fun createHttpClient(): OkHttpClient {
+        return OkHttpClient.Builder()
+            .connectTimeout(TIMEOUT_SECONDS, TimeUnit.SECONDS)
+            .readTimeout(TIMEOUT_SECONDS, TimeUnit.SECONDS)
+            .writeTimeout(TIMEOUT_SECONDS, TimeUnit.SECONDS)
+            .addInterceptor(createErrorInterceptor())
+            .addInterceptor(createLoggingInterceptor())
+            .build()
+    }
+
+    private fun createLoggingInterceptor(): Interceptor {
+        return HttpLoggingInterceptor().apply {
+            level = if (BuildConfig.DEBUG) {
+                HttpLoggingInterceptor.Level.BASIC
+            } else {
+                HttpLoggingInterceptor.Level.NONE
+            }
+        }
+    }
+
+    private fun createErrorInterceptor(): Interceptor {
+        return Interceptor { chain ->
+            if (!networkManager.isNetworkAvailable()) throw NoInternetException()
+
+            val response = try {
+                chain.proceed(chain.request())
+            } catch (e: UnknownHostException) {
+                throw HostException()
+            } catch (e: SocketTimeoutException) {
+                throw TimeoutException()
+            }
+
+            if (!response.isSuccessful) {
+                response.close()
+                throw errorHandler.getException(response.code)
+            }
+            response
+        }
+    }
+}

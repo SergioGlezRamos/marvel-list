@@ -11,14 +11,22 @@
     <string name="menu_char_detail">Character details</string>
 
     <!-- character detail fragment-->
-    <string name="character_detail_description">Description</string>
-    <string name="character_detail_description_not_found">Description not found</string>
-    <string name="character_detail_comics_title">Comics</string>
-    <string name="character_detail_stories_title">Stories</string>
-    <string name="character_detail_events_title">Events</string>
-    <string name="character_detail_series_title">Series</string>
+    <string name="character_detail_power_stats_title">Power stats</string>
+    <string name="character_detail_intelligence">Intelligence</string>
+    <string name="character_detail_strength">Strength</string>
+    <string name="character_detail_speed">Speed</string>
+    <string name="character_detail_durability">Durability</string>
+    <string name="character_detail_power">Power</string>
+    <string name="character_detail_combat">Combat</string>
+    <string name="character_detail_biography_title">Biography</string>
+    <string name="character_detail_full_name">Full name: %1$s</string>
+    <string name="character_detail_aliases">Aliases: %1$s</string>
+    <string name="character_detail_place_of_birth">Place of birth: %1$s</string>
+    <string name="character_detail_first_appearance">First appearance: %1$s</string>
+    <string name="character_detail_alignment">Alignment: %1$s</string>
+    <string name="character_detail_affiliations_title">Affiliations</string>
 
     <!-- about -->
-    <string name="about_text">This application is the result of a technical labor test. \n \n The resources used come from https://developer.marvel.com/docs. \n \n Application made entirely by Sergio González Ramos.</string>
+    <string name="about_text">This application is the result of a technical labor test. \n \n The resources used come from https://github.com/akabab/superhero-api. \n \n Application made entirely by Sergio González Ramos.</string>
 
 </resources>

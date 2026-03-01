@@ -1,21 +1,17 @@
 package com.marvellist.data.di
 
-import com.marvellist.data.repository.ApiMarvelRepository
-import com.marvellist.data.repository.CacheApiMarvelRepository
-import com.marvellist.domain.repository.MarvelRepository
+import com.marvellist.data.net.SuperheroApi
+import com.marvellist.data.net.SuperheroApiFactory
+import com.marvellist.data.repository.ApiCharacterRepository
+import com.marvellist.domain.repository.CharacterRepository
 import org.kodein.di.Kodein
 import org.kodein.di.generic.bind
 import org.kodein.di.generic.instance
 import org.kodein.di.generic.singleton
 
-const val DOMAIN_MARVEL = "https://gateway.marvel.com:443/"
-
 fun generateDataModule() = Kodein.Module(name = "DataModule") {
 
-    bind<String>() with singleton { DOMAIN_MARVEL }
+    bind<SuperheroApi>() with singleton { SuperheroApiFactory(instance(), instance()).create() }
 
-    bind<MarvelRepository>() with singleton {
-        CacheApiMarvelRepository(
-            ApiMarvelRepository(instance(), instance(), instance()))
-    }
+    bind<CharacterRepository>() with singleton { ApiCharacterRepository(instance()) }
 }

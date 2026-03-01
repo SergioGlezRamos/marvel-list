@@ -2,13 +2,13 @@
 ##### Sergio González Ramos
 
 This application is the result of a technical test and has been entirely developed by Sergio González Ramos.
-The source of the resources used in it is the API https://developer.marvel.com/docs. 
+The source of the resources used in it is the API https://github.com/akabab/superhero-api. 
 
 ## Features
 
 - The application show a list of marvel characters from the API.
 - The user can select those characters to see some details about him.
-- The application shows a list of comics, events, series and stories where the character has been a part of.
+- The detail shows the power stats, biography and affiliations of the character.
 
 ## Libraries
 
