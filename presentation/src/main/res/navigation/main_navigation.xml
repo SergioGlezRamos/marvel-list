@@ -29,8 +29,8 @@
         android:label="@string/menu_char_detail"
         tools:layout="@layout/fragment_character_detail" >
         <argument
-            android:name="characterModel"
-            app:argType="com.marvellist.domain.model.CharacterModel" />
+            android:name="characterId"
+            app:argType="integer" />
     </fragment>
 
 </navigation>

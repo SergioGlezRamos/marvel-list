@@ -2,12 +2,11 @@ package com.marvellist.di
 
 import android.app.Application
 import com.marvellist.data.manager.ContextNetworkManager
-import com.marvellist.data.net.MarvelApiErrorHandler
+import com.marvellist.data.net.ApiErrorHandler
 import com.marvellist.domain.exception.ErrorHandler
 import com.marvellist.domain.manager.NetworkManager
 import com.marvellist.domain.usecase.GetCharacterByIdUseCase
 import com.marvellist.domain.usecase.GetCharacterListUseCase
-import com.marvellist.domain.usecase.GetElementsByCharacterIdUseCase
 import org.kodein.di.Kodein
 import org.kodein.di.generic.bind
 import org.kodein.di.generic.instance
@@ -18,7 +17,7 @@ fun generateAppModule(app: Application) = Kodein.Module(name = "AppModule") {
 
     bind<NetworkManager>() with singleton { ContextNetworkManager(instance()) }
 
-    bind<ErrorHandler>() with singleton { MarvelApiErrorHandler() }
+    bind<ErrorHandler>() with singleton { ApiErrorHandler() }
 
     //USE CASES//
 
@@ -26,5 +25,4 @@ fun generateAppModule(app: Application) = Kodein.Module(name = "AppModule") {
 
     bind<GetCharacterListUseCase>() with provider { GetCharacterListUseCase(instance()) }
 
-    bind<GetElementsByCharacterIdUseCase>() with provider { GetElementsByCharacterIdUseCase(instance()) }
 }

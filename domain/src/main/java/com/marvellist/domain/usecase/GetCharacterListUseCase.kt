@@ -1,14 +1,13 @@
 package com.marvellist.domain.usecase
 
-import com.marvellist.domain.model.RequestCharacterListModel
-import com.marvellist.domain.model.RequestCharacterModel
-import com.marvellist.domain.model.ResponseCharacterModel
-import com.marvellist.domain.repository.MarvelRepository
+import com.marvellist.domain.model.CharacterModel
+import com.marvellist.domain.repository.CharacterRepository
 
+class GetCharacterListUseCase(
+    private val characterRepository: CharacterRepository
+) : BaseUseCase<Unit, List<CharacterModel>>() {
 
-class GetCharacterListUseCase(private val marvelRepository: MarvelRepository) : BaseUseCase<RequestCharacterListModel, ResponseCharacterModel>(){
-
-    override suspend fun useCaseFunction(input: RequestCharacterListModel): ResponseCharacterModel {
-        return marvelRepository.getCharacterList(input)
+    override suspend fun useCaseFunction(input: Unit): List<CharacterModel> {
+        return characterRepository.getCharacterList()
     }
 }

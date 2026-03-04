@@ -1,5 +1,6 @@
 plugins {
     alias(libs.plugins.android.library)
+    alias(libs.plugins.kotlin.serialization)
 }
 
 android {
@@ -8,6 +9,7 @@ android {
 
     defaultConfig {
         minSdk = 26
+        buildConfigField("String", "SUPERHERO_API_URL", "\"https://akabab.github.io/superhero-api/api/\"")
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -28,16 +30,6 @@ android {
         buildConfig = true
     }
 
-    flavorDimensions += "brand"
-
-    productFlavors {
-        create("dev") {
-            dimension = "brand"
-            buildConfigField("Boolean", "IGNORE_SECURE_HTTP", "true")
-            buildConfigField("String", "URL_MARVEL", "\"https://gateway.marvel.com:443/\"")
-        }
-    }
-
     packaging {
         resources {
             excludes += setOf("META-INF/LICENSE.md", "META-INF/NOTICE.md")
@@ -55,14 +47,16 @@ dependencies {
     implementation(libs.kodein.generic.jvm)
 
     // Network
+    implementation(libs.kotlinx.serialization.json)
     implementation(libs.okhttp)
     implementation(libs.okhttp.logging.interceptor)
     implementation(libs.retrofit)
-    implementation(libs.retrofit.converter.scalars)
-    implementation(libs.retrofit.converter.gson)
+    implementation(libs.retrofit.converter.kotlinx.serialization)
 
     // Testing
     testImplementation(libs.junit)
+    testImplementation(libs.kotlinx.coroutines.test)
+    testImplementation(libs.okhttp.mockwebserver)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
 }

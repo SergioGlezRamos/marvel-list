@@ -4,8 +4,6 @@ import android.content.Context
 import android.util.Log
 import androidx.lifecycle.MutableLiveData
 import com.marvellist.base.BaseViewModel
-import com.marvellist.domain.model.RequestCharacterModel
-import com.marvellist.domain.model.ResponseCharacterModel
 import com.marvellist.domain.usecase.GetCharacterByIdUseCase
 import com.marvellist.domain.usecase.GetCharacterListUseCase
 import com.marvellist.manager.ConcurrencyManager

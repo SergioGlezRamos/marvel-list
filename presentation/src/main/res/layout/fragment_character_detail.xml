@@ -1,47 +1,28 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".ui.character.CharacterListFragment">
-
-    <androidx.constraintlayout.widget.ConstraintLayout
-        android:id="@+id/clProgressBarContainer"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:background="@color/grey_background"
-        android:nestedScrollingEnabled="true">
-
-        <ProgressBar
-            android:id="@+id/progressBar"
-            style="?android:attr/progressBarStyle"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:indeterminateTint="@color/red"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
-
-    </androidx.constraintlayout.widget.ConstraintLayout>
+    tools:context=".ui.characterdetail.CharacterDetailFragment">
 
     <ScrollView
+        android:id="@+id/svContent"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:nestedScrollingEnabled="true">
+        android:visibility="gone"
+        tools:visibility="visible">
 
-        <androidx.constraintlayout.widget.ConstraintLayout
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content">
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="@dimen/fab_margin">
 
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:id="@+id/clHeader"
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/character_detail_header_height"
-                app:layout_constraintTop_toTopOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
                 android:background="@color/detail_header_black">
 
                 <ProgressBar
@@ -82,128 +63,91 @@
             </androidx.constraintlayout.widget.ConstraintLayout>
 
             <TextView
-                android:id="@+id/tvDescriptionTitle"
+                android:id="@+id/tvPowerStatsTitle"
+                style="@style/TitleText"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                app:layout_constraintTop_toBottomOf="@id/clHeader"
-                app:layout_constraintStart_toStartOf="parent"
+                android:layout_marginHorizontal="@dimen/character_detail_margin_horizontal"
                 android:layout_marginTop="@dimen/fab_margin"
-                android:layout_marginHorizontal="@dimen/character_detail_margin_horizontal"
-                android:text="@string/character_detail_description"
-                style="@style/TitleText"/>
+                android:text="@string/character_detail_power_stats_title" />
+
+            <include
+                android:id="@+id/statIntelligence"
+                layout="@layout/item_power_stat" />
+
+            <include
+                android:id="@+id/statStrength"
+                layout="@layout/item_power_stat" />
+
+            <include
+                android:id="@+id/statSpeed"
+                layout="@layout/item_power_stat" />
+
+            <include
+                android:id="@+id/statDurability"
+                layout="@layout/item_power_stat" />
+
+            <include
+                android:id="@+id/statPower"
+                layout="@layout/item_power_stat" />
+
+            <include
+                android:id="@+id/statCombat"
+                layout="@layout/item_power_stat" />
 
             <TextView
-                android:id="@+id/tvDescriptionText"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                app:layout_constraintTop_toBottomOf="@id/tvDescriptionTitle"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                android:layout_marginTop="@dimen/character_detail_text_margin_top"
-                android:layout_marginHorizontal="@dimen/character_detail_margin_horizontal"
-                android:text="@string/character_detail_description"
-                style="@style/LabelText"/>
-
-            <TextView
-                android:id="@+id/tvComicTitle"
+                android:id="@+id/tvBiographyTitle"
+                style="@style/TitleText"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                app:layout_constraintTop_toBottomOf="@id/tvDescriptionText"
-                app:layout_constraintStart_toStartOf="parent"
-                android:layout_marginTop="@dimen/fab_margin"
                 android:layout_marginHorizontal="@dimen/character_detail_margin_horizontal"
-                android:text="@string/character_detail_comics_title"
-                style="@style/TitleText"/>
-
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/rvComic"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                app:layout_constraintTop_toBottomOf="@id/tvComicTitle"
-                app:layout_constraintBottom_toTopOf="@id/tvEventTitle" />
-
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="1dp"
-                android:background="@color/grey_background"
-                app:layout_constraintBottom_toBottomOf="@id/rvComic"/>
+                android:layout_marginTop="@dimen/fab_margin"
+                android:text="@string/character_detail_biography_title" />
 
             <TextView
-                android:id="@+id/tvEventTitle"
-                android:layout_width="wrap_content"
+                android:id="@+id/tvBiographyText"
+                style="@style/LabelText"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:layout_constraintTop_toBottomOf="@id/rvComic"
-                app:layout_constraintStart_toStartOf="parent"
-                android:layout_marginTop="@dimen/fab_margin"
                 android:layout_marginHorizontal="@dimen/character_detail_margin_horizontal"
-                android:text="@string/character_detail_events_title"
-                style="@style/TitleText"/>
-
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/rvEvent"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                app:layout_constraintTop_toBottomOf="@id/tvEventTitle"
-                app:layout_constraintBottom_toTopOf="@id/tvSerieTitle"
-                android:layout_marginTop="@dimen/fab_margin"/>
-
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="1dp"
-                android:background="@color/grey_background"
-                app:layout_constraintBottom_toBottomOf="@id/rvEvent"/>
+                android:layout_marginTop="@dimen/character_detail_text_margin_top" />
 
             <TextView
-                android:id="@+id/tvSerieTitle"
+                android:id="@+id/tvAffiliationsTitle"
+                style="@style/TitleText"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                app:layout_constraintTop_toBottomOf="@id/rvEvent"
-                app:layout_constraintStart_toStartOf="parent"
-                android:layout_marginTop="@dimen/fab_margin"
                 android:layout_marginHorizontal="@dimen/character_detail_margin_horizontal"
-                android:text="@string/character_detail_series_title"
-                style="@style/TitleText"/>
-
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/rvSerie"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                app:layout_constraintTop_toBottomOf="@id/tvSerieTitle"
-                app:layout_constraintBottom_toTopOf="@id/tvStoryTitle"
-                android:layout_marginTop="@dimen/fab_margin"/>
-
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="1dp"
-                android:background="@color/grey_background"
-                app:layout_constraintBottom_toBottomOf="@id/rvSerie"/>
+                android:layout_marginTop="@dimen/fab_margin"
+                android:text="@string/character_detail_affiliations_title" />
 
             <TextView
-                android:id="@+id/tvStoryTitle"
-                android:layout_width="wrap_content"
+                android:id="@+id/tvAffiliationsText"
+                style="@style/LabelText"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:layout_constraintTop_toBottomOf="@id/rvSerie"
-                app:layout_constraintStart_toStartOf="parent"
-                android:layout_marginTop="@dimen/fab_margin"
                 android:layout_marginHorizontal="@dimen/character_detail_margin_horizontal"
-                android:text="@string/character_detail_stories_title"
-                style="@style/TitleText"/>
+                android:layout_marginTop="@dimen/character_detail_text_margin_top" />
 
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/rvStory"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                app:layout_constraintTop_toBottomOf="@id/tvStoryTitle"
-                android:layout_marginTop="@dimen/fab_margin"/>
-
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="1dp"
-                android:background="@color/grey_background"
-                app:layout_constraintBottom_toBottomOf="@id/rvStory"/>
-
-        </androidx.constraintlayout.widget.ConstraintLayout>
+        </LinearLayout>
 
     </ScrollView>
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+    <FrameLayout
+        android:id="@+id/clProgressBarContainer"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/grey_background"
+        android:visibility="gone">
+
+        <ProgressBar
+            android:id="@+id/progressBar"
+            style="?android:attr/progressBarStyle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:indeterminateTint="@color/red" />
+
+    </FrameLayout>
+
+</FrameLayout>
