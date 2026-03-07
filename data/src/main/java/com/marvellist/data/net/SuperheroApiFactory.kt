@@ -17,10 +17,11 @@ import retrofit2.create
 import java.net.SocketTimeoutException
 import java.net.UnknownHostException
 import java.util.concurrent.TimeUnit
+import javax.inject.Inject
 
 private const val TIMEOUT_SECONDS = 30L
 
-class SuperheroApiFactory(
+class SuperheroApiFactory @Inject constructor(
     private val networkManager: NetworkManager,
     private val errorHandler: ErrorHandler
 ) {

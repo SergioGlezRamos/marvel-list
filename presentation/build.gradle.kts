@@ -1,5 +1,7 @@
 plugins {
     alias(libs.plugins.android.application)
+    alias(libs.plugins.hilt)
+    alias(libs.plugins.ksp)
     alias(libs.plugins.navigation.safeargs)
 }
 
@@ -59,6 +61,8 @@ dependencies {
     implementation(libs.kotlinx.coroutines.android)
 
     // DI
+    implementation(libs.hilt.android)
+    ksp(libs.hilt.compiler)
     implementation(libs.kodein.android.x)
     implementation(libs.kodein.generic.jvm)
 

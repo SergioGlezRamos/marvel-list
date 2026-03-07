@@ -3,9 +3,11 @@ package com.marvellist
 import com.marvellist.base.BaseApplication
 import com.marvellist.data.di.generateDataModule
 import com.marvellist.di.generateAppModule
+import dagger.hilt.android.HiltAndroidApp
 import org.kodein.di.Kodein
 
-class MarvelListApplication :  BaseApplication() {
+@HiltAndroidApp
+class MarvelListApplication : BaseApplication() {
 
     override fun injectAppModule(kodein: Kodein.MainBuilder): Kodein.Module = setupAppModules(kodein)
 

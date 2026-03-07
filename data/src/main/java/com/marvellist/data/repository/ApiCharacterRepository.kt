@@ -4,10 +4,13 @@ import com.marvellist.data.net.SuperheroApi
 import com.marvellist.data.net.model.toDomainModel
 import com.marvellist.domain.model.CharacterModel
 import com.marvellist.domain.repository.CharacterRepository
+import javax.inject.Inject
 
 private const val MARVEL_PUBLISHER = "Marvel Comics"
 
-class ApiCharacterRepository(private val superheroApi: SuperheroApi) : CharacterRepository {
+class ApiCharacterRepository @Inject constructor(
+    private val superheroApi: SuperheroApi
+) : CharacterRepository {
 
     override suspend fun getCharacterList(): List<CharacterModel> {
         return superheroApi.getCharacterList()

@@ -6,8 +6,9 @@ import com.marvellist.domain.exception.BadRequestException
 import com.marvellist.domain.exception.ErrorHandler
 import com.marvellist.domain.exception.InternalServerException
 import com.marvellist.domain.exception.NotFoundException
+import javax.inject.Inject
 
-class ApiErrorHandler : ErrorHandler {
+class ApiErrorHandler @Inject constructor() : ErrorHandler {
 
     override fun getException(code: Int): Throwable {
         return when (code) {
