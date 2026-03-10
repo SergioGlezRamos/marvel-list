@@ -63,8 +63,6 @@ dependencies {
     // DI
     implementation(libs.hilt.android)
     ksp(libs.hilt.compiler)
-    implementation(libs.kodein.android.x)
-    implementation(libs.kodein.generic.jvm)
 
     // Images
     implementation(libs.picasso)

@@ -1,25 +1,21 @@
 package com.marvellist.ui.character
 
-import android.content.Context
 import android.util.Log
 import androidx.lifecycle.MutableLiveData
 import com.marvellist.base.BaseViewModel
 import com.marvellist.domain.model.CharacterModel
 import com.marvellist.domain.usecase.GetCharacterListUseCase
-import org.kodein.di.Kodein
-import org.kodein.di.KodeinAware
-import org.kodein.di.android.closestKodein
-import org.kodein.di.generic.instance
+import dagger.hilt.android.lifecycle.HiltViewModel
+import javax.inject.Inject
 
-class CharacterViewModel(context: Context) : BaseViewModel(), KodeinAware {
+@HiltViewModel
+class CharacterViewModel @Inject constructor(
+    private val getCharacterListUseCase: GetCharacterListUseCase
+) : BaseViewModel() {
 
     val characterList = MutableLiveData<List<CharacterModel>>()
 
     val loadingState = MutableLiveData<Boolean>()
-
-    override val kodein: Kodein by closestKodein(context)
-
-    private val getCharacterListUseCase: GetCharacterListUseCase by instance()
 
     fun loadCharacterList() {
         if (characterList.value != null) return

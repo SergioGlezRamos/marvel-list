@@ -5,22 +5,22 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.core.view.isVisible
-import androidx.lifecycle.ViewModelProvider
+import androidx.fragment.app.Fragment
+import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.marvellist.R
-import com.marvellist.base.BaseFragment
 import com.marvellist.databinding.FragmentCharacterListBinding
 import com.marvellist.ui.character.adapter.CharacterListAdapter
-import org.kodein.di.generic.instance
+import dagger.hilt.android.AndroidEntryPoint
 
-class CharacterListFragment : BaseFragment<FragmentCharacterListBinding, CharacterViewModel>() {
+@AndroidEntryPoint
+class CharacterListFragment : Fragment() {
 
-    override fun layoutId(): Int = R.layout.fragment_character_list
+    private var _binding: FragmentCharacterListBinding? = null
+    private val binding get() = checkNotNull(_binding)
 
-    override fun getViewModelClass(): Class<CharacterViewModel> = CharacterViewModel::class.java
-
-    private val viewModelFactory: ViewModelProvider.Factory by instance()
+    private val viewModel: CharacterViewModel by viewModels()
 
     private val characterListAdapter = CharacterListAdapter { character ->
         val action = CharacterListFragmentDirections.actionNavCharacterListToNavCharDetail(character.id)
@@ -32,8 +32,7 @@ class CharacterListFragment : BaseFragment<FragmentCharacterListBinding, Charact
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
-        viewModel = ViewModelProvider(this, viewModelFactory).get(getViewModelClass())
-        binding = FragmentCharacterListBinding.inflate(inflater, container, false)
+        _binding = FragmentCharacterListBinding.inflate(inflater, container, false)
         return binding.root
     }
 
@@ -43,6 +42,11 @@ class CharacterListFragment : BaseFragment<FragmentCharacterListBinding, Charact
         binding.rvCharacters.adapter = characterListAdapter
         setupObservers()
         viewModel.loadCharacterList()
+    }
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null
     }
 
     private fun setupObservers() {

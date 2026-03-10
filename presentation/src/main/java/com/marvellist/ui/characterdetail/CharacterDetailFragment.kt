@@ -6,10 +6,10 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.annotation.StringRes
 import androidx.core.view.isVisible
-import androidx.lifecycle.ViewModelProvider
+import androidx.fragment.app.Fragment
+import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.navArgs
 import com.marvellist.R
-import com.marvellist.base.BaseFragment
 import com.marvellist.databinding.FragmentCharacterDetailBinding
 import com.marvellist.databinding.ItemPowerStatBinding
 import com.marvellist.domain.model.BiographyModel
@@ -17,15 +17,16 @@ import com.marvellist.domain.model.CharacterModel
 import com.marvellist.domain.model.PowerStatsModel
 import com.squareup.picasso.Callback
 import com.squareup.picasso.Picasso
-import org.kodein.di.generic.instance
+import dagger.hilt.android.AndroidEntryPoint
 
-class CharacterDetailFragment : BaseFragment<FragmentCharacterDetailBinding, CharacterDetailViewModel>() {
+@AndroidEntryPoint
+class CharacterDetailFragment : Fragment() {
 
-    override fun layoutId(): Int = R.layout.fragment_character_detail
+    private var _binding: FragmentCharacterDetailBinding? = null
+    private val binding get() = checkNotNull(_binding)
 
-    override fun getViewModelClass(): Class<CharacterDetailViewModel> = CharacterDetailViewModel::class.java
+    private val viewModel: CharacterDetailViewModel by viewModels()
 
-    private val viewModelFactory: ViewModelProvider.Factory by instance()
     private val args: CharacterDetailFragmentArgs by navArgs()
 
     override fun onCreateView(
@@ -33,8 +34,7 @@ class CharacterDetailFragment : BaseFragment<FragmentCharacterDetailBinding, Cha
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
-        viewModel = ViewModelProvider(this, viewModelFactory).get(getViewModelClass())
-        binding = FragmentCharacterDetailBinding.inflate(inflater, container, false)
+        _binding = FragmentCharacterDetailBinding.inflate(inflater, container, false)
         return binding.root
     }
 
@@ -42,6 +42,11 @@ class CharacterDetailFragment : BaseFragment<FragmentCharacterDetailBinding, Cha
         super.onViewCreated(view, savedInstanceState)
         setupObservers()
         viewModel.loadCharacter(args.characterId)
+    }
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null
     }
 
     private fun setupObservers() {
@@ -67,16 +72,17 @@ class CharacterDetailFragment : BaseFragment<FragmentCharacterDetailBinding, Cha
     }
 
     private fun setupImage(imageUrl: String?) {
+        val progressBar = binding.progressBarCharacterImage
         Picasso.get()
             .load(imageUrl)
             .error(R.drawable.ic_placeholder)
             .into(binding.ivDetailHeader, object : Callback {
                 override fun onSuccess() {
-                    binding.progressBarCharacterImage.isVisible = false
+                    progressBar.isVisible = false
                 }
 
                 override fun onError(e: Exception?) {
-                    binding.progressBarCharacterImage.isVisible = false
+                    progressBar.isVisible = false
                 }
             })
     }

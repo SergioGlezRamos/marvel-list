@@ -48,7 +48,6 @@ dependencies {
     // DI
     implementation(libs.hilt.android)
     ksp(libs.hilt.compiler)
-    implementation(libs.kodein.generic.jvm)
 
     // Network
     implementation(libs.kotlinx.serialization.json)
