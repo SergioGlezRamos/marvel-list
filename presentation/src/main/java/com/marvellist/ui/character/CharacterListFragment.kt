@@ -5,22 +5,24 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.core.view.isVisible
-import androidx.lifecycle.ViewModelProvider
+import androidx.fragment.app.Fragment
+import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.marvellist.R
-import com.marvellist.base.BaseFragment
 import com.marvellist.databinding.FragmentCharacterListBinding
+import com.marvellist.domain.model.CharacterModel
 import com.marvellist.ui.character.adapter.CharacterListAdapter
-import org.kodein.di.generic.instance
+import com.marvellist.ui.common.UiState
+import com.marvellist.ui.common.collectWhenStarted
+import dagger.hilt.android.AndroidEntryPoint
 
-class CharacterListFragment : BaseFragment<FragmentCharacterListBinding, CharacterViewModel>() {
+@AndroidEntryPoint
+class CharacterListFragment : Fragment() {
 
-    override fun layoutId(): Int = R.layout.fragment_character_list
+    private var _binding: FragmentCharacterListBinding? = null
+    private val binding get() = checkNotNull(_binding)
 
-    override fun getViewModelClass(): Class<CharacterViewModel> = CharacterViewModel::class.java
-
-    private val viewModelFactory: ViewModelProvider.Factory by instance()
+    private val viewModel: CharacterViewModel by viewModels()
 
     private val characterListAdapter = CharacterListAdapter { character ->
         val action = CharacterListFragmentDirections.actionNavCharacterListToNavCharDetail(character.id)
@@ -32,8 +34,7 @@ class CharacterListFragment : BaseFragment<FragmentCharacterListBinding, Charact
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
-        viewModel = ViewModelProvider(this, viewModelFactory).get(getViewModelClass())
-        binding = FragmentCharacterListBinding.inflate(inflater, container, false)
+        _binding = FragmentCharacterListBinding.inflate(inflater, container, false)
         return binding.root
     }
 
@@ -41,17 +42,23 @@ class CharacterListFragment : BaseFragment<FragmentCharacterListBinding, Charact
         super.onViewCreated(view, savedInstanceState)
         binding.rvCharacters.layoutManager = LinearLayoutManager(requireContext())
         binding.rvCharacters.adapter = characterListAdapter
-        setupObservers()
-        viewModel.loadCharacterList()
+        binding.viewError.btnRetry.setOnClickListener { viewModel.loadCharacterList() }
+        collectWhenStarted(viewModel.uiState, ::render)
     }
 
-    private fun setupObservers() {
-        viewModel.characterList.observe(viewLifecycleOwner) {
-            characterListAdapter.submitList(it)
-        }
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null
+    }
 
-        viewModel.loadingState.observe(viewLifecycleOwner) {
-            binding.clProgressBarContainer.isVisible = it
+    private fun render(state: UiState<List<CharacterModel>>) {
+        binding.clProgressBarContainer.isVisible = state is UiState.Loading
+        binding.viewError.root.isVisible = state is UiState.Error
+
+        when (state) {
+            is UiState.Loading -> Unit
+            is UiState.Success -> characterListAdapter.submitList(state.data)
+            is UiState.Error -> binding.viewError.tvErrorMessage.setText(state.message)
         }
     }
 }

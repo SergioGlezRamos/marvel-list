@@ -1,6 +1,8 @@
 plugins {
     alias(libs.plugins.android.library)
+    alias(libs.plugins.hilt)
     alias(libs.plugins.kotlin.serialization)
+    alias(libs.plugins.ksp)
 }
 
 android {
@@ -44,7 +46,8 @@ dependencies {
     implementation(libs.kotlinx.coroutines.core)
 
     // DI
-    implementation(libs.kodein.generic.jvm)
+    implementation(libs.hilt.android)
+    ksp(libs.hilt.compiler)
 
     // Network
     implementation(libs.kotlinx.serialization.json)

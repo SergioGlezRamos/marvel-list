@@ -6,56 +6,61 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.annotation.StringRes
 import androidx.core.view.isVisible
-import androidx.lifecycle.ViewModelProvider
-import androidx.navigation.fragment.navArgs
+import androidx.fragment.app.Fragment
+import androidx.fragment.app.viewModels
 import com.marvellist.R
-import com.marvellist.base.BaseFragment
 import com.marvellist.databinding.FragmentCharacterDetailBinding
 import com.marvellist.databinding.ItemPowerStatBinding
 import com.marvellist.domain.model.BiographyModel
 import com.marvellist.domain.model.CharacterModel
 import com.marvellist.domain.model.PowerStatsModel
+import com.marvellist.ui.common.UiState
+import com.marvellist.ui.common.collectWhenStarted
 import com.squareup.picasso.Callback
 import com.squareup.picasso.Picasso
-import org.kodein.di.generic.instance
+import dagger.hilt.android.AndroidEntryPoint
 
-class CharacterDetailFragment : BaseFragment<FragmentCharacterDetailBinding, CharacterDetailViewModel>() {
+@AndroidEntryPoint
+class CharacterDetailFragment : Fragment() {
 
-    override fun layoutId(): Int = R.layout.fragment_character_detail
+    private var _binding: FragmentCharacterDetailBinding? = null
+    private val binding get() = checkNotNull(_binding)
 
-    override fun getViewModelClass(): Class<CharacterDetailViewModel> = CharacterDetailViewModel::class.java
-
-    private val viewModelFactory: ViewModelProvider.Factory by instance()
-    private val args: CharacterDetailFragmentArgs by navArgs()
+    private val viewModel: CharacterDetailViewModel by viewModels()
 
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
-        viewModel = ViewModelProvider(this, viewModelFactory).get(getViewModelClass())
-        binding = FragmentCharacterDetailBinding.inflate(inflater, container, false)
+        _binding = FragmentCharacterDetailBinding.inflate(inflater, container, false)
         return binding.root
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        setupObservers()
-        viewModel.loadCharacter(args.characterId)
+        binding.viewError.btnRetry.setOnClickListener { viewModel.loadCharacter() }
+        collectWhenStarted(viewModel.uiState, ::render)
     }
 
-    private fun setupObservers() {
-        viewModel.character.observe(viewLifecycleOwner) {
-            setupView(it)
-        }
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null
+    }
 
-        viewModel.loadingState.observe(viewLifecycleOwner) {
-            binding.clProgressBarContainer.isVisible = it
+    private fun render(state: UiState<CharacterModel>) {
+        binding.clProgressBarContainer.isVisible = state is UiState.Loading
+        binding.viewError.root.isVisible = state is UiState.Error
+        binding.svContent.isVisible = state is UiState.Success
+
+        when (state) {
+            is UiState.Loading -> Unit
+            is UiState.Success -> setupView(state.data)
+            is UiState.Error -> binding.viewError.tvErrorMessage.setText(state.message)
         }
     }
 
     private fun setupView(character: CharacterModel) {
-        binding.svContent.isVisible = true
         binding.tvName.text = character.name
         setupImage(character.imageUrl)
         setupPowerStats(character.powerStats)
@@ -67,16 +72,17 @@ class CharacterDetailFragment : BaseFragment<FragmentCharacterDetailBinding, Cha
     }
 
     private fun setupImage(imageUrl: String?) {
+        val progressBar = binding.progressBarCharacterImage
         Picasso.get()
             .load(imageUrl)
             .error(R.drawable.ic_placeholder)
             .into(binding.ivDetailHeader, object : Callback {
                 override fun onSuccess() {
-                    binding.progressBarCharacterImage.isVisible = false
+                    progressBar.isVisible = false
                 }
 
                 override fun onError(e: Exception?) {
-                    binding.progressBarCharacterImage.isVisible = false
+                    progressBar.isVisible = false
                 }
             })
     }

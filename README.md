@@ -15,7 +15,7 @@ The source of the resources used in it is the API https://github.com/akabab/supe
 Marvel list uses third-party libraries to carry out its function.
 
 - Retrofit
-- Kodein
+- Hilt
 - Picasso
 - OkHttp3
 
@@ -50,4 +50,4 @@ The navigation of the application is done through the Navigation component, so w
 
 ## Dependency injection
 
-The third-party library Kodein has been used for dependency injection. 
+Hilt is used for dependency injection.

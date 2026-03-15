@@ -1,39 +1,41 @@
 package com.marvellist.ui.character
 
-import android.content.Context
-import android.util.Log
-import androidx.lifecycle.MutableLiveData
-import com.marvellist.base.BaseViewModel
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
 import com.marvellist.domain.model.CharacterModel
 import com.marvellist.domain.usecase.GetCharacterListUseCase
-import org.kodein.di.Kodein
-import org.kodein.di.KodeinAware
-import org.kodein.di.android.closestKodein
-import org.kodein.di.generic.instance
+import com.marvellist.ui.common.UiState
+import com.marvellist.ui.common.toErrorMessage
+import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
+import javax.inject.Inject
 
-class CharacterViewModel(context: Context) : BaseViewModel(), KodeinAware {
+@HiltViewModel
+class CharacterViewModel @Inject constructor(
+    private val getCharacterListUseCase: GetCharacterListUseCase
+) : ViewModel() {
 
-    val characterList = MutableLiveData<List<CharacterModel>>()
+    private val _uiState = MutableStateFlow<UiState<List<CharacterModel>>>(UiState.Loading)
+    val uiState: StateFlow<UiState<List<CharacterModel>>> = _uiState.asStateFlow()
 
-    val loadingState = MutableLiveData<Boolean>()
-
-    override val kodein: Kodein by closestKodein(context)
-
-    private val getCharacterListUseCase: GetCharacterListUseCase by instance()
+    init {
+        loadCharacterList()
+    }
 
     fun loadCharacterList() {
-        if (characterList.value != null) return
-
-        executeUseCaseWithException(
-            {
-                loadingState.value = true
-                characterList.value = getCharacterListUseCase.execute(Unit)
-                loadingState.value = false
-            },
-            { error ->
-                loadingState.value = false
-                Log.d("Exception", error.message.orEmpty())
+        viewModelScope.launch {
+            _uiState.value = UiState.Loading
+            _uiState.value = try {
+                UiState.Success(getCharacterListUseCase.execute(Unit))
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                UiState.Error(e.toErrorMessage())
             }
-        )
+        }
     }
 }

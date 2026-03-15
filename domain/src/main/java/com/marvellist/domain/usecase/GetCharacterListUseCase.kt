@@ -2,8 +2,9 @@ package com.marvellist.domain.usecase
 
 import com.marvellist.domain.model.CharacterModel
 import com.marvellist.domain.repository.CharacterRepository
+import javax.inject.Inject
 
-class GetCharacterListUseCase(
+class GetCharacterListUseCase @Inject constructor(
     private val characterRepository: CharacterRepository
 ) : BaseUseCase<Unit, List<CharacterModel>>() {
 

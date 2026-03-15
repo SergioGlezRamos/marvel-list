@@ -1,5 +1,7 @@
 plugins {
     alias(libs.plugins.android.application)
+    alias(libs.plugins.hilt)
+    alias(libs.plugins.ksp)
     alias(libs.plugins.navigation.safeargs)
 }
 
@@ -48,7 +50,7 @@ dependencies {
     implementation(libs.androidx.appcompat)
     implementation(libs.androidx.constraintlayout)
     implementation(libs.androidx.fragment.ktx)
-    implementation(libs.androidx.lifecycle.livedata.ktx)
+    implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.lifecycle.viewmodel.ktx)
     implementation(libs.androidx.navigation.fragment.ktx)
     implementation(libs.androidx.navigation.ui.ktx)
@@ -59,8 +61,8 @@ dependencies {
     implementation(libs.kotlinx.coroutines.android)
 
     // DI
-    implementation(libs.kodein.android.x)
-    implementation(libs.kodein.generic.jvm)
+    implementation(libs.hilt.android)
+    ksp(libs.hilt.compiler)
 
     // Images
     implementation(libs.picasso)
