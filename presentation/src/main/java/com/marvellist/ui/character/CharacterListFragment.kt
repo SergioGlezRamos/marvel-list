@@ -9,9 +9,11 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.marvellist.R
 import com.marvellist.databinding.FragmentCharacterListBinding
+import com.marvellist.domain.model.CharacterModel
 import com.marvellist.ui.character.adapter.CharacterListAdapter
+import com.marvellist.ui.common.UiState
+import com.marvellist.ui.common.collectWhenStarted
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
@@ -40,8 +42,8 @@ class CharacterListFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
         binding.rvCharacters.layoutManager = LinearLayoutManager(requireContext())
         binding.rvCharacters.adapter = characterListAdapter
-        setupObservers()
-        viewModel.loadCharacterList()
+        binding.viewError.btnRetry.setOnClickListener { viewModel.loadCharacterList() }
+        collectWhenStarted(viewModel.uiState, ::render)
     }
 
     override fun onDestroyView() {
@@ -49,13 +51,14 @@ class CharacterListFragment : Fragment() {
         _binding = null
     }
 
-    private fun setupObservers() {
-        viewModel.characterList.observe(viewLifecycleOwner) {
-            characterListAdapter.submitList(it)
-        }
+    private fun render(state: UiState<List<CharacterModel>>) {
+        binding.clProgressBarContainer.isVisible = state is UiState.Loading
+        binding.viewError.root.isVisible = state is UiState.Error
 
-        viewModel.loadingState.observe(viewLifecycleOwner) {
-            binding.clProgressBarContainer.isVisible = it
+        when (state) {
+            is UiState.Loading -> Unit
+            is UiState.Success -> characterListAdapter.submitList(state.data)
+            is UiState.Error -> binding.viewError.tvErrorMessage.setText(state.message)
         }
     }
 }

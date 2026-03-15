@@ -11,7 +11,6 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"/>
 
-
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/clProgressBarContainer"
         android:layout_width="match_parent"
@@ -32,5 +31,8 @@
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
+    <include
+        android:id="@+id/viewError"
+        layout="@layout/view_error" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,35 +1,45 @@
 package com.marvellist.ui.characterdetail
 
-import android.util.Log
-import androidx.lifecycle.MutableLiveData
-import com.marvellist.base.BaseViewModel
+import androidx.lifecycle.SavedStateHandle
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
 import com.marvellist.domain.model.CharacterModel
 import com.marvellist.domain.usecase.GetCharacterByIdUseCase
+import com.marvellist.ui.common.UiState
+import com.marvellist.ui.common.toErrorMessage
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @HiltViewModel
 class CharacterDetailViewModel @Inject constructor(
+    savedStateHandle: SavedStateHandle,
     private val getCharacterByIdUseCase: GetCharacterByIdUseCase
-) : BaseViewModel() {
+) : ViewModel() {
 
-    val character = MutableLiveData<CharacterModel>()
+    private val characterId = CharacterDetailFragmentArgs.fromSavedStateHandle(savedStateHandle).characterId
 
-    val loadingState = MutableLiveData<Boolean>()
+    private val _uiState = MutableStateFlow<UiState<CharacterModel>>(UiState.Loading)
+    val uiState: StateFlow<UiState<CharacterModel>> = _uiState.asStateFlow()
 
-    fun loadCharacter(id: Int) {
-        if (character.value != null) return
+    init {
+        loadCharacter()
+    }
 
-        executeUseCaseWithException(
-            {
-                loadingState.value = true
-                character.value = getCharacterByIdUseCase.execute(id)
-                loadingState.value = false
-            },
-            { error ->
-                loadingState.value = false
-                Log.d("Exception", error.message.orEmpty())
+    fun loadCharacter() {
+        viewModelScope.launch {
+            _uiState.value = UiState.Loading
+            _uiState.value = try {
+                UiState.Success(getCharacterByIdUseCase.execute(characterId))
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                UiState.Error(e.toErrorMessage())
             }
-        )
+        }
     }
 }

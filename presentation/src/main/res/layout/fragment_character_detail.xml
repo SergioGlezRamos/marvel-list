@@ -150,4 +150,8 @@
 
     </FrameLayout>
 
+    <include
+        android:id="@+id/viewError"
+        layout="@layout/view_error" />
+
 </FrameLayout>

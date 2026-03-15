@@ -26,6 +26,12 @@
     <string name="character_detail_alignment">Alignment: %1$s</string>
     <string name="character_detail_affiliations_title">Affiliations</string>
 
+    <!-- errors -->
+    <string name="error_no_internet">No internet connection. Check your network and try again.</string>
+    <string name="error_timeout">The server is taking too long to respond.</string>
+    <string name="error_generic">Something went wrong. Please try again.</string>
+    <string name="error_retry">Retry</string>
+
     <!-- about -->
     <string name="about_text">This application is the result of a technical labor test. \n \n The resources used come from https://github.com/akabab/superhero-api. \n \n Application made entirely by Sergio González Ramos.</string>
 
