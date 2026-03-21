@@ -42,7 +42,7 @@ class CharacterListFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
         binding.rvCharacters.layoutManager = LinearLayoutManager(requireContext())
         binding.rvCharacters.adapter = characterListAdapter
-        binding.viewError.btnRetry.setOnClickListener { viewModel.loadCharacterList() }
+        binding.viewError.btnRetry.setOnClickListener { viewModel.refresh() }
         collectWhenStarted(viewModel.uiState, ::render)
     }
 

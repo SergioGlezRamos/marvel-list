@@ -1,9 +1,12 @@
 package com.marvellist.domain.repository
 
 import com.marvellist.domain.model.CharacterModel
+import kotlinx.coroutines.flow.Flow
 
 interface CharacterRepository {
-    suspend fun getCharacterList(): List<CharacterModel>
+    fun observeCharacters(): Flow<List<CharacterModel>>
 
-    suspend fun getCharacterById(id: Int): CharacterModel
+    fun observeCharacter(id: Int): Flow<CharacterModel?>
+
+    suspend fun refreshCharacters()
 }

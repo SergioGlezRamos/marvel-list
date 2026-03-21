@@ -3,43 +3,32 @@ package com.marvellist.ui.characterdetail
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.marvellist.R
 import com.marvellist.domain.model.CharacterModel
-import com.marvellist.domain.usecase.GetCharacterByIdUseCase
+import com.marvellist.domain.usecase.ObserveCharacterUseCase
 import com.marvellist.ui.common.UiState
-import com.marvellist.ui.common.toErrorMessage
 import dagger.hilt.android.lifecycle.HiltViewModel
-import kotlinx.coroutines.CancellationException
-import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.launch
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.stateIn
 import javax.inject.Inject
 
 @HiltViewModel
 class CharacterDetailViewModel @Inject constructor(
     savedStateHandle: SavedStateHandle,
-    private val getCharacterByIdUseCase: GetCharacterByIdUseCase
+    observeCharacter: ObserveCharacterUseCase
 ) : ViewModel() {
 
     private val characterId = CharacterDetailFragmentArgs.fromSavedStateHandle(savedStateHandle).characterId
 
-    private val _uiState = MutableStateFlow<UiState<CharacterModel>>(UiState.Loading)
-    val uiState: StateFlow<UiState<CharacterModel>> = _uiState.asStateFlow()
-
-    init {
-        loadCharacter()
-    }
-
-    fun loadCharacter() {
-        viewModelScope.launch {
-            _uiState.value = UiState.Loading
-            _uiState.value = try {
-                UiState.Success(getCharacterByIdUseCase.execute(characterId))
-            } catch (e: CancellationException) {
-                throw e
-            } catch (e: Exception) {
-                UiState.Error(e.toErrorMessage())
+    val uiState: StateFlow<UiState<CharacterModel>> = observeCharacter(characterId)
+        .map { character ->
+            if (character != null) {
+                UiState.Success(character)
+            } else {
+                UiState.Error(R.string.error_character_not_found)
             }
         }
-    }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), UiState.Loading)
 }

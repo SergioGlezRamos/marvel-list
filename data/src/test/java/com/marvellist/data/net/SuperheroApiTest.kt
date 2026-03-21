@@ -29,12 +29,12 @@ class SuperheroApiTest {
     }
 
     @Test
-    fun `parses a character and ignores the fields it does not use`() = runTest {
-        server.enqueue(MockResponse().setBody(readResource("character.json")))
+    fun `parses the characters and ignores the fields it does not use`() = runTest {
+        server.enqueue(MockResponse().setBody(readResource("characters.json")))
 
-        val character = createApi().getCharacterById(149)
+        val character = createApi().getCharacterList().single()
 
-        assertEquals("/id/149.json", server.takeRequest().path)
+        assertEquals("/all.json", server.takeRequest().path)
         assertEquals("Captain America", character.name)
         assertEquals(100, character.powerStats.combat)
         assertEquals(listOf("Nomad", "The Captain"), character.biography.aliases)
@@ -45,7 +45,7 @@ class SuperheroApiTest {
     fun `throws NotFoundException on a 404`() = runTest {
         server.enqueue(MockResponse().setResponseCode(404))
 
-        val result = runCatching { createApi().getCharacterById(1) }
+        val result = runCatching { createApi().getCharacterList() }
 
         assertTrue(result.exceptionOrNull() is NotFoundException)
     }
