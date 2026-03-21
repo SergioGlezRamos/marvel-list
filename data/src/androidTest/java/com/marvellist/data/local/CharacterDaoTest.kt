@@ -37,7 +37,7 @@ class CharacterDaoTest {
     fun returnsCharactersSortedByName() = runTest {
         dao.insertAll(listOf(character(1, "Thor"), character(2, "Hulk")))
 
-        assertEquals(listOf("Hulk", "Thor"), dao.observeCharacters().first().map { it.name })
+        assertEquals(listOf("Hulk", "Thor"), dao.observeCharacters("").first().map { it.name })
     }
 
     @Test
@@ -46,7 +46,15 @@ class CharacterDaoTest {
 
         dao.replaceAll(listOf(character(2, "Hulk")))
 
-        assertEquals(listOf("Hulk"), dao.observeCharacters().first().map { it.name })
+        assertEquals(listOf("Hulk"), dao.observeCharacters("").first().map { it.name })
+    }
+
+    @Test
+    fun searchIgnoresCaseAndTreatsWildcardsAsText() = runTest {
+        dao.insertAll(listOf(character(1, "Iron Man"), character(2, "Thor")))
+
+        assertEquals(listOf("Iron Man"), dao.observeCharacters("MAN").first().map { it.name })
+        assertEquals(emptyList<CharacterEntity>(), dao.observeCharacters("%").first())
     }
 
     @Test

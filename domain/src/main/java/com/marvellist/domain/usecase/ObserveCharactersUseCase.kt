@@ -8,5 +8,6 @@ import javax.inject.Inject
 class ObserveCharactersUseCase @Inject constructor(
     private val characterRepository: CharacterRepository
 ) {
-    operator fun invoke(): Flow<List<CharacterModel>> = characterRepository.observeCharacters()
+    operator fun invoke(query: String = ""): Flow<List<CharacterModel>> =
+        characterRepository.observeCharacters(query.trim())
 }

@@ -10,8 +10,9 @@ import kotlinx.coroutines.flow.Flow
 @Dao
 interface CharacterDao {
 
-    @Query("SELECT * FROM characters ORDER BY name")
-    fun observeCharacters(): Flow<List<CharacterEntity>>
+    // instr is used instead of LIKE so % and _ are treated as plain text
+    @Query("SELECT * FROM characters WHERE instr(lower(name), lower(:query)) > 0 ORDER BY name")
+    fun observeCharacters(query: String): Flow<List<CharacterEntity>>
 
     @Query("SELECT * FROM characters WHERE id = :id")
     fun observeCharacter(id: Int): Flow<CharacterEntity?>

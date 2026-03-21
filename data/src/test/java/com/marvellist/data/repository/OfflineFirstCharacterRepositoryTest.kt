@@ -48,6 +48,17 @@ class OfflineFirstCharacterRepositoryTest {
     }
 
     @Test
+    fun `searches the saved characters by name`() = runTest {
+        api.characters = listOf(
+            characterApiModel(id = 1, name = "Iron Man"),
+            characterApiModel(id = 2, name = "Thor")
+        )
+        repository.refreshCharacters()
+
+        assertEquals(listOf("Iron Man"), repository.observeCharacters("iron").first().map { it.name })
+    }
+
+    @Test
     fun `returns the saved character with all its fields`() = runTest {
         val thor = characterApiModel(id = 7, name = "Thor")
         api.characters = listOf(thor)
@@ -70,7 +81,8 @@ private class FakeSuperheroApi : SuperheroApi {
 private class FakeCharacterDao : CharacterDao {
     private val characters = MutableStateFlow<List<CharacterEntity>>(emptyList())
 
-    override fun observeCharacters(): Flow<List<CharacterEntity>> = characters
+    override fun observeCharacters(query: String): Flow<List<CharacterEntity>> =
+        characters.map { list -> list.filter { it.name.contains(query, ignoreCase = true) } }
 
     override fun observeCharacter(id: Int): Flow<CharacterEntity?> =
         characters.map { list -> list.find { it.id == id } }

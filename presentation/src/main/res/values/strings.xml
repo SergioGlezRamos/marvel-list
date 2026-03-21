@@ -10,6 +10,10 @@
     <string name="menu_about">About</string>
     <string name="menu_char_detail">Character details</string>
 
+    <!-- character list -->
+    <string name="character_list_search">Search characters</string>
+    <string name="character_list_no_results">No characters found</string>
+
     <!-- character detail fragment-->
     <string name="character_detail_power_stats_title">Power stats</string>
     <string name="character_detail_intelligence">Intelligence</string>

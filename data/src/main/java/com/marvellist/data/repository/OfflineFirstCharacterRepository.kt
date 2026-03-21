@@ -21,8 +21,8 @@ class OfflineFirstCharacterRepository @Inject constructor(
     private val characterDao: CharacterDao
 ) : CharacterRepository {
 
-    override fun observeCharacters(): Flow<List<CharacterModel>> {
-        return characterDao.observeCharacters().map { characters ->
+    override fun observeCharacters(query: String): Flow<List<CharacterModel>> {
+        return characterDao.observeCharacters(query).map { characters ->
             characters.map { it.toDomainModel() }
         }
     }

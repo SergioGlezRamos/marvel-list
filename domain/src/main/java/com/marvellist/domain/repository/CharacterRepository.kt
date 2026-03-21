@@ -4,7 +4,7 @@ import com.marvellist.domain.model.CharacterModel
 import kotlinx.coroutines.flow.Flow
 
 interface CharacterRepository {
-    fun observeCharacters(): Flow<List<CharacterModel>>
+    fun observeCharacters(query: String = ""): Flow<List<CharacterModel>>
 
     fun observeCharacter(id: Int): Flow<CharacterModel?>
 
