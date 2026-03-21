@@ -1,40 +1,68 @@
 package com.marvellist.ui.character
 
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.marvellist.domain.model.CharacterModel
-import com.marvellist.domain.usecase.GetCharacterListUseCase
+import com.marvellist.domain.usecase.ObserveCharactersUseCase
+import com.marvellist.domain.usecase.RefreshCharactersUseCase
+import com.marvellist.ui.common.RefreshState
 import com.marvellist.ui.common.UiState
 import com.marvellist.ui.common.toErrorMessage
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
+private const val QUERY_KEY = "query"
+
 @HiltViewModel
 class CharacterViewModel @Inject constructor(
-    private val getCharacterListUseCase: GetCharacterListUseCase
+    private val savedStateHandle: SavedStateHandle,
+    observeCharacters: ObserveCharactersUseCase,
+    private val refreshCharacters: RefreshCharactersUseCase
 ) : ViewModel() {
 
-    private val _uiState = MutableStateFlow<UiState<List<CharacterModel>>>(UiState.Loading)
-    val uiState: StateFlow<UiState<List<CharacterModel>>> = _uiState.asStateFlow()
+    private val refreshState = MutableStateFlow<RefreshState>(RefreshState.Loading)
+
+    val query: StateFlow<String> = savedStateHandle.getStateFlow(QUERY_KEY, "")
+
+    @OptIn(ExperimentalCoroutinesApi::class)
+    val uiState: StateFlow<UiState<List<CharacterModel>>> =
+        combine(query.flatMapLatest { observeCharacters(it) }, refreshState) { characters, refresh ->
+            when {
+                characters.isNotEmpty() || query.value.isNotBlank() -> UiState.Success(characters)
+                refresh is RefreshState.Done -> UiState.Success(characters)
+                refresh is RefreshState.Failed -> UiState.Error(refresh.message)
+                else -> UiState.Loading
+            }
+        }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), UiState.Loading)
 
     init {
-        loadCharacterList()
+        refresh()
     }
 
-    fun loadCharacterList() {
+    fun onQueryChange(query: String) {
+        savedStateHandle[QUERY_KEY] = query
+    }
+
+    fun refresh() {
         viewModelScope.launch {
-            _uiState.value = UiState.Loading
-            _uiState.value = try {
-                UiState.Success(getCharacterListUseCase.execute(Unit))
+            refreshState.value = RefreshState.Loading
+            refreshState.value = try {
+                refreshCharacters()
+                RefreshState.Done
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                UiState.Error(e.toErrorMessage())
+                RefreshState.Failed(e.toErrorMessage())
             }
         }
     }

@@ -1,6 +1,6 @@
 package com.marvellist.data.di
 
-import com.marvellist.data.repository.ApiCharacterRepository
+import com.marvellist.data.repository.OfflineFirstCharacterRepository
 import com.marvellist.domain.repository.CharacterRepository
 import dagger.Binds
 import dagger.Module
@@ -14,5 +14,5 @@ abstract class RepositoryModule {
 
     @Binds
     @Singleton
-    abstract fun bindCharacterRepository(repository: ApiCharacterRepository): CharacterRepository
+    abstract fun bindCharacterRepository(repository: OfflineFirstCharacterRepository): CharacterRepository
 }

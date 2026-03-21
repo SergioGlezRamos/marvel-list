@@ -39,7 +39,7 @@ class CharacterDetailFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        binding.viewError.btnRetry.setOnClickListener { viewModel.loadCharacter() }
+        binding.viewError.btnRetry.isVisible = false
         collectWhenStarted(viewModel.uiState, ::render)
     }
 
