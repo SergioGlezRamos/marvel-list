@@ -56,7 +56,6 @@ dependencies {
     implementation(libs.androidx.lifecycle.viewmodel.ktx)
     implementation(libs.androidx.navigation.fragment.ktx)
     implementation(libs.androidx.navigation.ui.ktx)
-    implementation(libs.androidx.recyclerview)
     implementation(libs.material)
 
     // Compose
@@ -76,6 +75,8 @@ dependencies {
     ksp(libs.hilt.compiler)
 
     // Images
+    implementation(libs.coil.compose)
+    implementation(libs.coil.network.okhttp)
     implementation(libs.picasso)
 
     // Testing
