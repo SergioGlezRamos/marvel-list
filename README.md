@@ -16,7 +16,7 @@ Marvel list uses third-party libraries to carry out its function.
 
 - Retrofit
 - Hilt
-- Picasso
+- Coil
 - OkHttp3
 
 And of course MarvelList itself is open source with a public repository.

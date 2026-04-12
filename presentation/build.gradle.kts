@@ -77,7 +77,6 @@ dependencies {
     // Images
     implementation(libs.coil.compose)
     implementation(libs.coil.network.okhttp)
-    implementation(libs.picasso)
 
     // Testing
     testImplementation(libs.junit)
