@@ -5,7 +5,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -14,7 +13,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
+import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -32,6 +31,7 @@ import com.marvellist.domain.model.BiographyModel
 import com.marvellist.domain.model.CharacterModel
 import com.marvellist.domain.model.PowerStatsModel
 import com.marvellist.ui.common.LoadingContent
+import com.marvellist.ui.common.MarvelTopBar
 import com.marvellist.ui.common.MessageContent
 import com.marvellist.ui.common.UiState
 import com.marvellist.ui.common.previewCharacter
@@ -44,20 +44,28 @@ private const val MAX_STAT = 100f
 @Composable
 fun CharacterDetailScreen(
     uiState: UiState<CharacterModel>,
-    modifier: Modifier = Modifier
+    onBackClick: () -> Unit
 ) {
-    Surface(modifier = modifier.fillMaxSize()) {
+    Scaffold(
+        topBar = {
+            MarvelTopBar(
+                title = { Text(text = stringResource(R.string.menu_char_detail)) },
+                onBackClick = onBackClick
+            )
+        }
+    ) { innerPadding ->
+        val modifier = Modifier.padding(innerPadding)
         when (uiState) {
-            is UiState.Loading -> LoadingContent()
-            is UiState.Error -> MessageContent(message = uiState.message)
-            is UiState.Success -> CharacterDetail(character = uiState.data)
+            is UiState.Loading -> LoadingContent(modifier)
+            is UiState.Error -> MessageContent(message = uiState.message, modifier = modifier)
+            is UiState.Success -> CharacterDetail(character = uiState.data, modifier = modifier)
         }
     }
 }
 
 @Composable
-private fun CharacterDetail(character: CharacterModel) {
-    Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
+private fun CharacterDetail(character: CharacterModel, modifier: Modifier = Modifier) {
+    Column(modifier = modifier.verticalScroll(rememberScrollState())) {
         Header(character = character)
         Column(
             modifier = Modifier.padding(16.dp),
@@ -162,6 +170,6 @@ private fun Section(@StringRes title: Int, content: @Composable () -> Unit) {
 @Composable
 private fun CharacterDetailScreenPreview() {
     MarvelListTheme {
-        CharacterDetailScreen(uiState = UiState.Success(previewCharacter))
+        CharacterDetailScreen(uiState = UiState.Success(previewCharacter), onBackClick = {})
     }
 }

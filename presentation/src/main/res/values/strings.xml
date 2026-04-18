@@ -1,20 +1,18 @@
 <resources>
     <string name="app_name">Marvel List</string>
-    <string name="app_logo_string">M</string>
-    <string name="navigation_drawer_open">Open navigation drawer</string>
-    <string name="navigation_drawer_close">Close navigation drawer</string>
-    <string name="nav_header_title">Marvel List App</string>
-    <string name="nav_header_desc">Marvel logo</string>
 
     <string name="menu_characters">Characters</string>
     <string name="menu_about">About</string>
     <string name="menu_char_detail">Character details</string>
+    <string name="navigate_up">Navigate up</string>
 
     <!-- character list -->
     <string name="character_list_search">Search characters</string>
+    <string name="character_list_close_search">Close search</string>
+    <string name="character_list_clear_search">Clear search</string>
     <string name="character_list_no_results">No characters found</string>
 
-    <!-- character detail fragment-->
+    <!-- character detail -->
     <string name="character_detail_power_stats_title">Power stats</string>
     <string name="character_detail_intelligence">Intelligence</string>
     <string name="character_detail_strength">Strength</string>

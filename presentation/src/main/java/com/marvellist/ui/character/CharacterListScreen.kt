@@ -4,17 +4,20 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Card
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
+import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
@@ -35,18 +38,40 @@ import com.marvellist.ui.theme.MarvelListTheme
 @Composable
 fun CharacterListScreen(
     uiState: UiState<List<CharacterModel>>,
+    query: String,
+    onQueryChange: (String) -> Unit,
     onCharacterClick: (Int) -> Unit,
-    onRetry: () -> Unit,
-    modifier: Modifier = Modifier
+    onAboutClick: () -> Unit,
+    onRetry: () -> Unit
 ) {
-    Surface(modifier = modifier.fillMaxSize()) {
+    Scaffold(
+        topBar = {
+            CharacterListTopBar(
+                query = query,
+                onQueryChange = onQueryChange,
+                onAboutClick = onAboutClick
+            )
+        }
+    ) { innerPadding ->
+        val modifier = Modifier
+            .padding(innerPadding)
+            .consumeWindowInsets(innerPadding)
+            .imePadding()
         when (uiState) {
-            is UiState.Loading -> LoadingContent()
-            is UiState.Error -> MessageContent(message = uiState.message, onRetry = onRetry)
+            is UiState.Loading -> LoadingContent(modifier)
+            is UiState.Error -> MessageContent(
+                message = uiState.message,
+                modifier = modifier,
+                onRetry = onRetry
+            )
             is UiState.Success -> if (uiState.data.isEmpty()) {
-                MessageContent(message = R.string.character_list_no_results)
+                MessageContent(message = R.string.character_list_no_results, modifier = modifier)
             } else {
-                CharacterList(characters = uiState.data, onCharacterClick = onCharacterClick)
+                CharacterList(
+                    characters = uiState.data,
+                    onCharacterClick = onCharacterClick,
+                    modifier = modifier
+                )
             }
         }
     }
@@ -55,9 +80,15 @@ fun CharacterListScreen(
 @Composable
 private fun CharacterList(
     characters: List<CharacterModel>,
-    onCharacterClick: (Int) -> Unit
+    onCharacterClick: (Int) -> Unit,
+    modifier: Modifier = Modifier
 ) {
+    // A new search starts from the top instead of following the item that was visible
+    val listState = rememberSaveable(characters, saver = LazyListState.Saver) { LazyListState() }
+
     LazyColumn(
+        modifier = modifier,
+        state = listState,
         contentPadding = PaddingValues(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
@@ -104,7 +135,10 @@ private fun CharacterListScreenPreview() {
     MarvelListTheme {
         CharacterListScreen(
             uiState = UiState.Success(listOf(previewCharacter)),
+            query = "",
+            onQueryChange = {},
             onCharacterClick = {},
+            onAboutClick = {},
             onRetry = {}
         )
     }
