@@ -4,6 +4,7 @@ import androidx.annotation.StringRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -54,18 +55,27 @@ fun CharacterDetailScreen(
             )
         }
     ) { innerPadding ->
-        val modifier = Modifier.padding(innerPadding)
         when (uiState) {
-            is UiState.Loading -> LoadingContent(modifier)
-            is UiState.Error -> MessageContent(message = uiState.message, modifier = modifier)
-            is UiState.Success -> CharacterDetail(character = uiState.data, modifier = modifier)
+            is UiState.Loading -> LoadingContent(Modifier.padding(innerPadding))
+            is UiState.Error -> MessageContent(
+                message = uiState.message,
+                modifier = Modifier.padding(innerPadding)
+            )
+            is UiState.Success -> CharacterDetail(
+                character = uiState.data,
+                contentPadding = innerPadding
+            )
         }
     }
 }
 
 @Composable
-private fun CharacterDetail(character: CharacterModel, modifier: Modifier = Modifier) {
-    Column(modifier = modifier.verticalScroll(rememberScrollState())) {
+private fun CharacterDetail(character: CharacterModel, contentPadding: PaddingValues) {
+    Column(
+        modifier = Modifier
+            .verticalScroll(rememberScrollState())
+            .padding(contentPadding)
+    ) {
         Header(character = character)
         Column(
             modifier = Modifier.padding(16.dp),
@@ -127,6 +137,8 @@ private fun PowerStat(@StringRes name: Int, value: Int) {
         Text(text = stringResource(name), modifier = Modifier.width(110.dp))
         LinearProgressIndicator(
             progress = { value / MAX_STAT },
+            trackColor = MaterialTheme.colorScheme.surfaceVariant,
+            drawStopIndicator = {},
             modifier = Modifier.weight(1f)
         )
         Text(

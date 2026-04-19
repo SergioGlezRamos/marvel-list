@@ -1,6 +1,5 @@
 <resources>
     <style name="Theme.MarvelList" parent="android:Theme.Material.NoActionBar">
-        <item name="android:statusBarColor">@color/medium_black</item>
         <item name="android:windowBackground">@color/medium_black</item>
     </style>
 </resources>

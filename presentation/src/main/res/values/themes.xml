@@ -1,7 +1,6 @@
 <resources>
     <!-- Only used by the window. The UI is themed in MarvelListTheme. -->
     <style name="Theme.MarvelList" parent="android:Theme.Material.Light.NoActionBar">
-        <item name="android:statusBarColor">@color/medium_black</item>
         <item name="android:windowBackground">@color/white</item>
     </style>
 </resources>

@@ -13,7 +13,7 @@ android {
     defaultConfig {
         applicationId = "com.marvellist"
         minSdk = 26
-        targetSdk = 30
+        targetSdk = 36
         versionCode = 2
         versionName = "1.0.1"
 

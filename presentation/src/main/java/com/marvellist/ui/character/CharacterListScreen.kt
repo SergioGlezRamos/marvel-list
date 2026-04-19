@@ -4,6 +4,8 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.calculateEndPadding
+import androidx.compose.foundation.layout.calculateStartPadding
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
@@ -21,6 +23,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -70,7 +73,10 @@ fun CharacterListScreen(
                 CharacterList(
                     characters = uiState.data,
                     onCharacterClick = onCharacterClick,
-                    modifier = modifier
+                    contentPadding = innerPadding,
+                    modifier = Modifier
+                        .consumeWindowInsets(innerPadding)
+                        .imePadding()
                 )
             }
         }
@@ -81,15 +87,23 @@ fun CharacterListScreen(
 private fun CharacterList(
     characters: List<CharacterModel>,
     onCharacterClick: (Int) -> Unit,
+    contentPadding: PaddingValues,
     modifier: Modifier = Modifier
 ) {
     // A new search starts from the top instead of following the item that was visible
     val listState = rememberSaveable(characters, saver = LazyListState.Saver) { LazyListState() }
 
+    val layoutDirection = LocalLayoutDirection.current
+
     LazyColumn(
         modifier = modifier,
         state = listState,
-        contentPadding = PaddingValues(16.dp),
+        contentPadding = PaddingValues(
+            start = contentPadding.calculateStartPadding(layoutDirection) + 16.dp,
+            top = contentPadding.calculateTopPadding() + 16.dp,
+            end = contentPadding.calculateEndPadding(layoutDirection) + 16.dp,
+            bottom = contentPadding.calculateBottomPadding() + 16.dp
+        ),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         items(items = characters, key = { it.id }) { character ->
