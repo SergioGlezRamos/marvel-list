@@ -14,8 +14,9 @@
         android:theme="@style/Theme.MarvelList">
         <activity
             android:name=".ui.main.MainActivity"
+            android:exported="true"
             android:label="@string/app_name"
-            android:theme="@style/Theme.MarvelList.NoActionBar">
+            android:theme="@style/Theme.MarvelList">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 

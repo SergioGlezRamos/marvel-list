@@ -14,9 +14,11 @@ The source of the resources used in it is the API https://github.com/akabab/supe
 
 Marvel list uses third-party libraries to carry out its function.
 
+- Jetpack Compose
 - Retrofit
+- Room
 - Hilt
-- Picasso
+- Coil
 - OkHttp3
 
 And of course MarvelList itself is open source with a public repository.
@@ -44,9 +46,9 @@ Marvel list uses corroutines for interaction with the server, so that the main t
 
 ## Navigation
 
-Marvel list only contains one Activity that contains the fragments with the functionalities.
+Marvel list only contains one Activity. The screens are written with Jetpack Compose.
 
-The navigation of the application is done through the Navigation component, so we have an easy control of the fragment stack.
+The navigation of the application is done through Navigation Compose, using a serializable class for each destination.
 
 ## Dependency injection
 

@@ -3,10 +3,12 @@ package com.marvellist.ui.characterdetail
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import androidx.navigation.toRoute
 import com.marvellist.R
 import com.marvellist.domain.model.CharacterModel
 import com.marvellist.domain.usecase.ObserveCharacterUseCase
 import com.marvellist.ui.common.UiState
+import com.marvellist.ui.navigation.CharacterDetailRoute
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -20,7 +22,7 @@ class CharacterDetailViewModel @Inject constructor(
     observeCharacter: ObserveCharacterUseCase
 ) : ViewModel() {
 
-    private val characterId = CharacterDetailFragmentArgs.fromSavedStateHandle(savedStateHandle).characterId
+    private val characterId = savedStateHandle.toRoute<CharacterDetailRoute>().characterId
 
     val uiState: StateFlow<UiState<CharacterModel>> = observeCharacter(characterId)
         .map { character ->
