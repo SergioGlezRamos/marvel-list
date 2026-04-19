@@ -2,6 +2,7 @@
 plugins {
     alias(libs.plugins.android.application) apply false
     alias(libs.plugins.android.library) apply false
+    alias(libs.plugins.detekt)
     alias(libs.plugins.hilt) apply false
     alias(libs.plugins.kotlin.compose) apply false
     alias(libs.plugins.kotlin.jvm) apply false
@@ -12,4 +13,17 @@ plugins {
 
 tasks.register<Delete>("clean") {
     delete(rootProject.layout.buildDirectory)
+}
+
+detekt {
+    source.setFrom(
+        subprojects.map { it.file("src") }
+    )
+    config.setFrom("config/detekt/detekt.yml")
+    buildUponDefaultConfig = true
+    parallel = true
+}
+
+dependencies {
+    detektPlugins(libs.detekt.formatting)
 }
