@@ -1,4 +1,7 @@
 # Marvel list
+
+[![CI](https://github.com/SergioGlezRamos/marvel-list/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/SergioGlezRamos/marvel-list/actions/workflows/ci.yml)
+
 ##### Sergio González Ramos
 
 This application is the result of a technical test and has been entirely developed by Sergio González Ramos.
