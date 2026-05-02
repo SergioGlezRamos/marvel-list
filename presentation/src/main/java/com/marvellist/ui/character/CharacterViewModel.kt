@@ -53,6 +53,8 @@ class CharacterViewModel @Inject constructor(
         savedStateHandle[QUERY_KEY] = query
     }
 
+    // Whatever goes wrong must end up as an error on the screen
+    @Suppress("TooGenericExceptionCaught")
     fun refresh() {
         viewModelScope.launch {
             refreshState.value = RefreshState.Loading

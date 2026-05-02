@@ -10,6 +10,7 @@ import kotlinx.serialization.json.Json
 import okhttp3.Interceptor
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
+import okhttp3.Response
 import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
 import retrofit2.converter.kotlinx.serialization.asConverterFactory
@@ -66,19 +67,22 @@ class SuperheroApiFactory @Inject constructor(
         return Interceptor { chain ->
             if (!networkManager.isNetworkAvailable()) throw NoInternetException()
 
-            val response = try {
-                chain.proceed(chain.request())
-            } catch (e: UnknownHostException) {
-                throw HostException()
-            } catch (e: SocketTimeoutException) {
-                throw TimeoutException()
-            }
-
+            val response = chain.proceedMappingErrors()
             if (!response.isSuccessful) {
                 response.close()
                 throw errorHandler.getException(response.code)
             }
             response
+        }
+    }
+
+    private fun Interceptor.Chain.proceedMappingErrors(): Response {
+        return try {
+            proceed(request())
+        } catch (e: UnknownHostException) {
+            throw HostException(cause = e)
+        } catch (e: SocketTimeoutException) {
+            throw TimeoutException(cause = e)
         }
     }
 }
