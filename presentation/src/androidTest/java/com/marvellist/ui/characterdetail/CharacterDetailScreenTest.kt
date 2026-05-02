@@ -1,0 +1,57 @@
+package com.marvellist.ui.characterdetail
+
+import androidx.activity.ComponentActivity
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import com.marvellist.R
+import com.marvellist.domain.model.CharacterModel
+import com.marvellist.ui.common.UiState
+import com.marvellist.ui.common.previewCharacter
+import com.marvellist.ui.theme.MarvelListTheme
+import org.junit.Assert.assertTrue
+import org.junit.Rule
+import org.junit.Test
+
+class CharacterDetailScreenTest {
+
+    @get:Rule
+    val composeRule = createAndroidComposeRule<ComponentActivity>()
+
+    private var hasGoneBack = false
+
+    @Test
+    fun showsTheStatsAndTheBiography() {
+        setContent(UiState.Success(previewCharacter.copy(affiliations = null)))
+
+        composeRule.onNodeWithText("Spider-Man").assertIsDisplayed()
+        composeRule.onNodeWithText("90").assertIsDisplayed()
+        composeRule.onNodeWithText(string(R.string.character_detail_full_name, "Peter Parker"))
+            .performScrollTo()
+            .assertIsDisplayed()
+        composeRule.onNodeWithText(string(R.string.character_detail_affiliations_title)).assertDoesNotExist()
+    }
+
+    @Test
+    fun goesBackFromTheTopBar() {
+        setContent(UiState.Error(R.string.error_character_not_found))
+
+        composeRule.onNodeWithText(string(R.string.error_character_not_found)).assertIsDisplayed()
+        composeRule.onNodeWithContentDescription(string(R.string.navigate_up)).performClick()
+
+        assertTrue(hasGoneBack)
+    }
+
+    private fun setContent(uiState: UiState<CharacterModel>) {
+        composeRule.setContent {
+            MarvelListTheme {
+                CharacterDetailScreen(uiState = uiState, onBackClick = { hasGoneBack = true })
+            }
+        }
+    }
+
+    private fun string(id: Int, vararg args: Any): String = composeRule.activity.getString(id, *args)
+}
