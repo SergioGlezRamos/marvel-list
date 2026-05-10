@@ -1,58 +1,77 @@
-# Marvel list
+# Marvel List
 
 [![CI](https://github.com/SergioGlezRamos/marvel-list/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/SergioGlezRamos/marvel-list/actions/workflows/ci.yml)
 
-##### Sergio González Ramos
+Android app to browse Marvel characters, search them by name and see their power stats and biography. It works offline after the first load.
 
-This application is the result of a technical test and has been entirely developed by Sergio González Ramos.
-The source of the resources used in it is the API https://github.com/akabab/superhero-api. 
+It started in 2021 as a technical test, written with XML views, fragments and Kodein. In 2026 I updated it to the way I would build it today.
+
+| List | Search | Detail | Dark theme |
+|---|---|---|---|
+| ![Character list](docs/screenshots/list.jpg) | ![Search](docs/screenshots/search.jpg) | ![Character detail](docs/screenshots/detail.jpg) | ![Detail in dark theme](docs/screenshots/detail_dark.jpg) |
 
 ## Features
 
-- The application show a list of marvel characters from the API.
-- The user can select those characters to see some details about him.
-- The detail shows the power stats, biography and affiliations of the character.
-
-## Libraries
-
-Marvel list uses third-party libraries to carry out its function.
-
-- Jetpack Compose
-- Retrofit
-- Room
-- Hilt
-- Coil
-- OkHttp3
-
-And of course MarvelList itself is open source with a public repository.
- on GitHub.
+- List of Marvel characters, with search by name.
+- Detail with power stats, biography and affiliations.
+- Offline support: the characters are saved on the device.
+- Clear error messages, with the option to retry.
+- Light and dark theme.
 
 ## Architecture
 
-Marvel list has been implemented in MVVM architecture separating each layer into different and independent modules.
+The app follows MVVM with use cases and is split into three modules:
 
-#### Layer data
+```mermaid
+graph TD
+    presentation --> domain
+    presentation --> data
+    data --> domain
+```
 
-This layer obtains data and resources, in this case requesting data from the server using Retrofit.
+- **`domain`**: models, use cases and the repository interface. It is a plain Kotlin module, without Android dependencies.
+- **`data`**: Retrofit API, Room database and the repository implementation.
+- **`presentation`**: Compose screens, ViewModels and navigation. It depends on `data` only so that Hilt can put everything together.
 
-#### Layer domain
+### How the data flows
 
-The domain layer is in charge of data processing and transformation between the other two layers. It also contains the use cases that divide the tasks into simple elements.
+The database is the only source the screens read from, and the API is just used to keep it up to date:
 
-#### Layer presentation
+1. The ViewModel observes the characters saved in Room.
+2. At the same time it asks for a refresh, which downloads the characters and replaces the saved ones.
+3. Room emits the new list and the screen updates itself.
 
-Finally, the presentation layer takes care of the interaction with the user, controlling the view to make the user experience as pleasant as possible.
+If the refresh fails, the saved characters stay on the screen. The error is only shown when there is nothing saved yet.
 
-## Coroutines
+Each screen receives a single `UiState` (`Loading`, `Success` or `Error`), exposed by its ViewModel as a `StateFlow`.
 
-Marvel list uses corroutines for interaction with the server, so that the main thread is not blocked waiting for a response. The handling of the response is also done in a separate thread.
+## Tech stack
 
-## Navigation
+| | |
+|---|---|
+| UI | Jetpack Compose, Material 3, Navigation Compose, Coil |
+| Async | Coroutines, Flow |
+| Dependency injection | Hilt |
+| Network | Retrofit, OkHttp, kotlinx.serialization |
+| Storage | Room |
+| Build | Gradle Kotlin DSL, version catalog, KSP, R8 |
+| Quality | JUnit, MockWebServer, Compose UI tests, detekt with ktlint rules, GitHub Actions |
 
-Marvel list only contains one Activity. The screens are written with Jetpack Compose.
+## Build and run
 
-The navigation of the application is done through Navigation Compose, using a serializable class for each destination.
+You need JDK 17 and the Android SDK 36. No API key is required.
 
-## Dependency injection
+```bash
+./gradlew assembleDebug                # Build the app
+./gradlew testDebugUnitTest            # Unit tests
+./gradlew connectedDebugAndroidTest    # Database and UI tests, on a device or emulator
+./gradlew detekt lintDebug             # Static analysis
+```
 
-Hilt is used for dependency injection.
+GitHub Actions runs the static analysis, the unit tests and the build on every push to `develop` and `master` and on every pull request.
+
+## Credits
+
+The data and images come from [superhero-api](https://github.com/akabab/superhero-api). Marvel and its characters belong to their owners. This is a personal project, not affiliated with Marvel.
+
+Developed by Sergio González Ramos.
