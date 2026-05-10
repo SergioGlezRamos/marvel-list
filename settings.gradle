@@ -1,4 +1,0 @@
-rootProject.name = "Marvel List"
-include ':presentation'
-include ':data'
-include ':domain'

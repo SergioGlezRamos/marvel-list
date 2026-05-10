@@ -1,49 +1,71 @@
 package com.marvellist.ui.character
 
-import android.content.Context
-import android.util.Log
-import androidx.lifecycle.LiveData
-import androidx.lifecycle.MutableLiveData
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
-import com.marvellist.CHARACTER_LIST_REQUEST_LIMIT
-import com.marvellist.INT_ZERO
-import com.marvellist.base.BaseViewModel
-import com.marvellist.domain.model.RequestCharacterListModel
-import com.marvellist.domain.model.RequestCharacterModel
-import com.marvellist.domain.model.ResponseCharacterModel
-import com.marvellist.domain.usecase.GetCharacterByIdUseCase
-import com.marvellist.domain.usecase.GetCharacterListUseCase
-import org.kodein.di.Kodein
-import org.kodein.di.KodeinAware
-import org.kodein.di.android.closestKodein
-import org.kodein.di.generic.instance
+import androidx.lifecycle.viewModelScope
+import com.marvellist.domain.model.CharacterModel
+import com.marvellist.domain.usecase.ObserveCharactersUseCase
+import com.marvellist.domain.usecase.RefreshCharactersUseCase
+import com.marvellist.ui.common.RefreshState
+import com.marvellist.ui.common.UiState
+import com.marvellist.ui.common.toErrorMessage
+import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
+import javax.inject.Inject
 
-class CharacterViewModel(context: Context) : BaseViewModel(), KodeinAware {
+private const val QUERY_KEY = "query"
 
-    val characterListResponse: MutableLiveData<ResponseCharacterModel?> by lazy {
-        MutableLiveData<ResponseCharacterModel?>()
-    }
+@HiltViewModel
+class CharacterViewModel @Inject constructor(
+    private val savedStateHandle: SavedStateHandle,
+    observeCharacters: ObserveCharactersUseCase,
+    private val refreshCharacters: RefreshCharactersUseCase
+) : ViewModel() {
 
-    val loadingState: MutableLiveData<Boolean?> by lazy {
-        MutableLiveData<Boolean?>()
-    }
+    private val refreshState = MutableStateFlow<RefreshState>(RefreshState.Loading)
 
-    override val kodein: Kodein by closestKodein(context)
+    val query: StateFlow<String> = savedStateHandle.getStateFlow(QUERY_KEY, "")
 
-    private val getCharacterByIdUseCase: GetCharacterByIdUseCase by instance()
-    private val getCharacterListUseCase: GetCharacterListUseCase by instance()
-
-    fun getCharacterList(limit: Int = CHARACTER_LIST_REQUEST_LIMIT, offset: Int = INT_ZERO){
-        executeUseCaseWithException(
-            {
-                loadingState.value = true
-                val characterList = getCharacterListUseCase.execute(RequestCharacterListModel(limit,offset))
-                loadingState.value = false
-                characterListResponse.value = characterList
-            },
-            { error ->
-                Log.d("Exception",error.message!!)
+    @OptIn(ExperimentalCoroutinesApi::class)
+    val uiState: StateFlow<UiState<List<CharacterModel>>> =
+        combine(query.flatMapLatest { observeCharacters(it) }, refreshState) { characters, refresh ->
+            when {
+                characters.isNotEmpty() || query.value.isNotBlank() -> UiState.Success(characters)
+                refresh is RefreshState.Done -> UiState.Success(characters)
+                refresh is RefreshState.Failed -> UiState.Error(refresh.message)
+                else -> UiState.Loading
             }
-        )
+        }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), UiState.Loading)
+
+    init {
+        refresh()
+    }
+
+    fun onQueryChange(query: String) {
+        savedStateHandle[QUERY_KEY] = query
+    }
+
+    // Whatever goes wrong must end up as an error on the screen
+    @Suppress("TooGenericExceptionCaught")
+    fun refresh() {
+        viewModelScope.launch {
+            refreshState.value = RefreshState.Loading
+            refreshState.value = try {
+                refreshCharacters()
+                RefreshState.Done
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                RefreshState.Failed(e.toErrorMessage())
+            }
+        }
     }
 }
