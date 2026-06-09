@@ -17,7 +17,8 @@ tasks.register<Delete>("clean") {
 
 detekt {
     source.setFrom(
-        subprojects.map { it.file("src") }
+        subprojects.map { it.file("src") },
+        file("build-logic/convention/src")
     )
     config.setFrom("config/detekt/detekt.yml")
     buildUponDefaultConfig = true

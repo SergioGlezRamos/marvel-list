@@ -1,42 +1,19 @@
 plugins {
-    alias(libs.plugins.android.library)
-    alias(libs.plugins.hilt)
+    alias(libs.plugins.marvellist.android.library)
+    alias(libs.plugins.marvellist.hilt)
     alias(libs.plugins.kotlin.serialization)
-    alias(libs.plugins.ksp)
     alias(libs.plugins.room)
 }
 
 android {
     namespace = "com.marvellist.data"
-    compileSdk = 36
 
     defaultConfig {
-        minSdk = 26
         buildConfigField("String", "SUPERHERO_API_URL", "\"https://akabab.github.io/superhero-api/api/\"")
-
-        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-    }
-
-    buildTypes {
-        release {
-            isMinifyEnabled = false
-            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-        }
-    }
-
-    compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_17
-        targetCompatibility = JavaVersion.VERSION_17
     }
 
     buildFeatures {
         buildConfig = true
-    }
-
-    packaging {
-        resources {
-            excludes += setOf("META-INF/LICENSE.md", "META-INF/NOTICE.md")
-        }
     }
 }
 
@@ -49,10 +26,6 @@ dependencies {
 
     // Coroutines
     implementation(libs.kotlinx.coroutines.core)
-
-    // DI
-    implementation(libs.hilt.android)
-    ksp(libs.hilt.compiler)
 
     // Database
     implementation(libs.androidx.room.ktx)
