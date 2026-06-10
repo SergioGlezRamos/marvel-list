@@ -2,9 +2,9 @@ package com.marvellist.ui.characterdetail
 
 import androidx.lifecycle.SavedStateHandle
 import com.marvellist.R
-import com.marvellist.domain.model.CharacterModel
-import com.marvellist.domain.repository.CharacterRepository
-import com.marvellist.domain.usecase.ObserveCharacterUseCase
+import com.marvellist.core.domain.model.CharacterModel
+import com.marvellist.core.domain.repository.CharacterRepository
+import com.marvellist.core.domain.usecase.ObserveCharacterUseCase
 import com.marvellist.ui.common.UiState
 import com.marvellist.ui.common.previewCharacter
 import kotlinx.coroutines.flow.Flow

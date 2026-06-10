@@ -1,7 +1,7 @@
 package com.marvellist
 
-import com.marvellist.domain.model.CharacterModel
-import com.marvellist.domain.repository.CharacterRepository
+import com.marvellist.core.domain.model.CharacterModel
+import com.marvellist.core.domain.repository.CharacterRepository
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow

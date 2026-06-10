@@ -31,7 +31,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import com.marvellist.R
-import com.marvellist.domain.model.CharacterModel
+import com.marvellist.core.domain.model.CharacterModel
 import com.marvellist.ui.common.LoadingContent
 import com.marvellist.ui.common.MessageContent
 import com.marvellist.ui.common.UiState

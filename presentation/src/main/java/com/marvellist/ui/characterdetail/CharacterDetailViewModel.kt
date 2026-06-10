@@ -5,8 +5,8 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.navigation.toRoute
 import com.marvellist.R
-import com.marvellist.domain.model.CharacterModel
-import com.marvellist.domain.usecase.ObserveCharacterUseCase
+import com.marvellist.core.domain.model.CharacterModel
+import com.marvellist.core.domain.usecase.ObserveCharacterUseCase
 import com.marvellist.ui.common.UiState
 import com.marvellist.ui.navigation.CharacterDetailRoute
 import dagger.hilt.android.lifecycle.HiltViewModel

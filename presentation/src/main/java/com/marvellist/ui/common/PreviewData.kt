@@ -1,8 +1,8 @@
 package com.marvellist.ui.common
 
-import com.marvellist.domain.model.BiographyModel
-import com.marvellist.domain.model.CharacterModel
-import com.marvellist.domain.model.PowerStatsModel
+import com.marvellist.core.domain.model.BiographyModel
+import com.marvellist.core.domain.model.CharacterModel
+import com.marvellist.core.domain.model.PowerStatsModel
 
 internal val previewCharacter = CharacterModel(
     id = 1,

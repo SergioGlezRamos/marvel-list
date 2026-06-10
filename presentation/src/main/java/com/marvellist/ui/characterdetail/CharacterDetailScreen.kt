@@ -28,9 +28,9 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import com.marvellist.R
-import com.marvellist.domain.model.BiographyModel
-import com.marvellist.domain.model.CharacterModel
-import com.marvellist.domain.model.PowerStatsModel
+import com.marvellist.core.domain.model.BiographyModel
+import com.marvellist.core.domain.model.CharacterModel
+import com.marvellist.core.domain.model.PowerStatsModel
 import com.marvellist.ui.common.LoadingContent
 import com.marvellist.ui.common.MarvelTopBar
 import com.marvellist.ui.common.MessageContent

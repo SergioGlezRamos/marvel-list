@@ -4,11 +4,11 @@ import androidx.lifecycle.SavedStateHandle
 import com.marvellist.FakeCharacterRepository
 import com.marvellist.MainDispatcherRule
 import com.marvellist.R
-import com.marvellist.domain.exception.NoInternetException
-import com.marvellist.domain.exception.TimeoutException
-import com.marvellist.domain.model.CharacterModel
-import com.marvellist.domain.usecase.ObserveCharactersUseCase
-import com.marvellist.domain.usecase.RefreshCharactersUseCase
+import com.marvellist.core.domain.exception.NoInternetException
+import com.marvellist.core.domain.exception.TimeoutException
+import com.marvellist.core.domain.model.CharacterModel
+import com.marvellist.core.domain.usecase.ObserveCharactersUseCase
+import com.marvellist.core.domain.usecase.RefreshCharactersUseCase
 import com.marvellist.ui.common.UiState
 import com.marvellist.ui.common.previewCharacter
 import kotlinx.coroutines.CompletableDeferred

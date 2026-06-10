@@ -3,9 +3,9 @@ package com.marvellist.ui.character
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.marvellist.domain.model.CharacterModel
-import com.marvellist.domain.usecase.ObserveCharactersUseCase
-import com.marvellist.domain.usecase.RefreshCharactersUseCase
+import com.marvellist.core.domain.model.CharacterModel
+import com.marvellist.core.domain.usecase.ObserveCharactersUseCase
+import com.marvellist.core.domain.usecase.RefreshCharactersUseCase
 import com.marvellist.ui.common.RefreshState
 import com.marvellist.ui.common.UiState
 import com.marvellist.ui.common.toErrorMessage

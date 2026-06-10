@@ -2,9 +2,9 @@ package com.marvellist.ui.common
 
 import androidx.annotation.StringRes
 import com.marvellist.R
-import com.marvellist.domain.exception.HostException
-import com.marvellist.domain.exception.NoInternetException
-import com.marvellist.domain.exception.TimeoutException
+import com.marvellist.core.domain.exception.HostException
+import com.marvellist.core.domain.exception.NoInternetException
+import com.marvellist.core.domain.exception.TimeoutException
 
 @StringRes
 fun Throwable.toErrorMessage(): Int = when (this) {

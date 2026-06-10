@@ -24,8 +24,8 @@ android {
 }
 
 dependencies {
-    implementation(project(":data"))
-    implementation(project(":domain"))
+    implementation(project(":core:data"))
+    implementation(project(":core:domain"))
 
     // AndroidX
     implementation(libs.androidx.activity.compose)
