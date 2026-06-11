@@ -10,13 +10,14 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextInput
 import com.marvellist.R
 import com.marvellist.core.domain.model.CharacterModel
-import com.marvellist.ui.common.UiState
-import com.marvellist.ui.common.previewCharacter
-import com.marvellist.ui.theme.MarvelListTheme
+import com.marvellist.core.ui.common.UiState
+import com.marvellist.core.ui.common.previewCharacter
+import com.marvellist.core.ui.theme.MarvelListTheme
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
+import com.marvellist.core.ui.R as CoreUiR
 
 class CharacterListScreenTest {
 
@@ -38,10 +39,10 @@ class CharacterListScreenTest {
 
     @Test
     fun showsTheErrorAndRetries() {
-        setContent(UiState.Error(R.string.error_no_internet))
+        setContent(UiState.Error(CoreUiR.string.error_no_internet))
 
-        composeRule.onNodeWithText(string(R.string.error_no_internet)).assertIsDisplayed()
-        composeRule.onNodeWithText(string(R.string.error_retry)).performClick()
+        composeRule.onNodeWithText(string(CoreUiR.string.error_no_internet)).assertIsDisplayed()
+        composeRule.onNodeWithText(string(CoreUiR.string.error_retry)).performClick()
 
         assertTrue(hasRetried)
     }

@@ -1,4 +1,4 @@
-package com.marvellist.ui.theme
+package com.marvellist.core.ui.theme
 
 import androidx.compose.ui.graphics.Color
 

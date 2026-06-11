@@ -3,14 +3,13 @@ package com.marvellist.ui.character
 import androidx.lifecycle.SavedStateHandle
 import com.marvellist.FakeCharacterRepository
 import com.marvellist.MainDispatcherRule
-import com.marvellist.R
 import com.marvellist.core.domain.exception.NoInternetException
 import com.marvellist.core.domain.exception.TimeoutException
 import com.marvellist.core.domain.model.CharacterModel
 import com.marvellist.core.domain.usecase.ObserveCharactersUseCase
 import com.marvellist.core.domain.usecase.RefreshCharactersUseCase
-import com.marvellist.ui.common.UiState
-import com.marvellist.ui.common.previewCharacter
+import com.marvellist.core.ui.common.UiState
+import com.marvellist.core.ui.common.previewCharacter
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.launch
@@ -20,6 +19,7 @@ import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
+import com.marvellist.core.ui.R as CoreUiR
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class CharacterViewModelTest {
@@ -51,7 +51,7 @@ class CharacterViewModelTest {
 
         val viewModel = createViewModel(repository)
 
-        assertEquals(UiState.Error(R.string.error_no_internet), viewModel.uiState.value)
+        assertEquals(UiState.Error(CoreUiR.string.error_no_internet), viewModel.uiState.value)
     }
 
     @Test

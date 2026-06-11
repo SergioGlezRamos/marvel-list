@@ -31,14 +31,14 @@ import com.marvellist.R
 import com.marvellist.core.domain.model.BiographyModel
 import com.marvellist.core.domain.model.CharacterModel
 import com.marvellist.core.domain.model.PowerStatsModel
-import com.marvellist.ui.common.LoadingContent
-import com.marvellist.ui.common.MarvelTopBar
-import com.marvellist.ui.common.MessageContent
-import com.marvellist.ui.common.UiState
-import com.marvellist.ui.common.previewCharacter
-import com.marvellist.ui.theme.DarkGrey
-import com.marvellist.ui.theme.MarvelListTheme
-import com.marvellist.ui.theme.White
+import com.marvellist.core.ui.common.LoadingContent
+import com.marvellist.core.ui.common.MarvelTopBar
+import com.marvellist.core.ui.common.MessageContent
+import com.marvellist.core.ui.common.UiState
+import com.marvellist.core.ui.common.previewCharacter
+import com.marvellist.core.ui.theme.DarkGrey
+import com.marvellist.core.ui.theme.MarvelListTheme
+import com.marvellist.core.ui.theme.White
 
 private const val MAX_STAT = 100f
 

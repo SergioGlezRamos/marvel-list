@@ -1,10 +1,10 @@
-package com.marvellist.ui.common
+package com.marvellist.core.ui.common
 
 import androidx.annotation.StringRes
-import com.marvellist.R
 import com.marvellist.core.domain.exception.HostException
 import com.marvellist.core.domain.exception.NoInternetException
 import com.marvellist.core.domain.exception.TimeoutException
+import com.marvellist.core.ui.R
 
 @StringRes
 fun Throwable.toErrorMessage(): Int = when (this) {

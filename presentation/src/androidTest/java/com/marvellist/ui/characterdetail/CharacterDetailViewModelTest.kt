@@ -5,8 +5,8 @@ import com.marvellist.R
 import com.marvellist.core.domain.model.CharacterModel
 import com.marvellist.core.domain.repository.CharacterRepository
 import com.marvellist.core.domain.usecase.ObserveCharacterUseCase
-import com.marvellist.ui.common.UiState
-import com.marvellist.ui.common.previewCharacter
+import com.marvellist.core.ui.common.UiState
+import com.marvellist.core.ui.common.previewCharacter
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOf

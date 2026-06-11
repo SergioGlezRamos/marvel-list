@@ -6,9 +6,8 @@ import androidx.lifecycle.viewModelScope
 import com.marvellist.core.domain.model.CharacterModel
 import com.marvellist.core.domain.usecase.ObserveCharactersUseCase
 import com.marvellist.core.domain.usecase.RefreshCharactersUseCase
-import com.marvellist.ui.common.RefreshState
-import com.marvellist.ui.common.UiState
-import com.marvellist.ui.common.toErrorMessage
+import com.marvellist.core.ui.common.UiState
+import com.marvellist.core.ui.common.toErrorMessage
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.ExperimentalCoroutinesApi

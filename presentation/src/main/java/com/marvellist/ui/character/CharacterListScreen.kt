@@ -32,11 +32,11 @@ import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import com.marvellist.R
 import com.marvellist.core.domain.model.CharacterModel
-import com.marvellist.ui.common.LoadingContent
-import com.marvellist.ui.common.MessageContent
-import com.marvellist.ui.common.UiState
-import com.marvellist.ui.common.previewCharacter
-import com.marvellist.ui.theme.MarvelListTheme
+import com.marvellist.core.ui.common.LoadingContent
+import com.marvellist.core.ui.common.MessageContent
+import com.marvellist.core.ui.common.UiState
+import com.marvellist.core.ui.common.previewCharacter
+import com.marvellist.core.ui.theme.MarvelListTheme
 
 @Composable
 fun CharacterListScreen(

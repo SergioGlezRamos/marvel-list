@@ -1,4 +1,4 @@
-package com.marvellist.ui.theme
+package com.marvellist.core.ui.theme
 
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme

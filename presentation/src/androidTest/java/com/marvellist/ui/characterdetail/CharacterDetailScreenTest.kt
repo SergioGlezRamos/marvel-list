@@ -9,12 +9,13 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import com.marvellist.R
 import com.marvellist.core.domain.model.CharacterModel
-import com.marvellist.ui.common.UiState
-import com.marvellist.ui.common.previewCharacter
-import com.marvellist.ui.theme.MarvelListTheme
+import com.marvellist.core.ui.common.UiState
+import com.marvellist.core.ui.common.previewCharacter
+import com.marvellist.core.ui.theme.MarvelListTheme
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
+import com.marvellist.core.ui.R as CoreUiR
 
 class CharacterDetailScreenTest {
 
@@ -40,7 +41,7 @@ class CharacterDetailScreenTest {
         setContent(UiState.Error(R.string.error_character_not_found))
 
         composeRule.onNodeWithText(string(R.string.error_character_not_found)).assertIsDisplayed()
-        composeRule.onNodeWithContentDescription(string(R.string.navigate_up)).performClick()
+        composeRule.onNodeWithContentDescription(string(CoreUiR.string.navigate_up)).performClick()
 
         assertTrue(hasGoneBack)
     }

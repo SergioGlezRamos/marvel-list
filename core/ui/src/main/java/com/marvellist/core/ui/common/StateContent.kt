@@ -1,4 +1,4 @@
-package com.marvellist.ui.common
+package com.marvellist.core.ui.common
 
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
@@ -16,7 +16,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import com.marvellist.R
+import com.marvellist.core.ui.R
 
 @Composable
 fun LoadingContent(modifier: Modifier = Modifier) {

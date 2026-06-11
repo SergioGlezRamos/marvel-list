@@ -1,4 +1,4 @@
-package com.marvellist.ui.common
+package com.marvellist.core.ui.common
 
 import androidx.annotation.StringRes
 

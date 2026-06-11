@@ -19,3 +19,4 @@ rootProject.name = "Marvel List"
 include(":presentation")
 include(":core:data")
 include(":core:domain")
+include(":core:ui")

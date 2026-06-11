@@ -6,8 +6,8 @@ import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import com.marvellist.core.ui.theme.MarvelListTheme
 import com.marvellist.ui.navigation.MarvelNavHost
-import com.marvellist.ui.theme.MarvelListTheme
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint

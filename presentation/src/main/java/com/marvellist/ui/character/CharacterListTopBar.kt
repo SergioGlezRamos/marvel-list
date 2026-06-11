@@ -27,9 +27,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import com.marvellist.R
-import com.marvellist.ui.common.MarvelTopBar
-import com.marvellist.ui.theme.LightGrey
-import com.marvellist.ui.theme.White
+import com.marvellist.core.ui.common.MarvelTopBar
+import com.marvellist.core.ui.theme.LightGrey
+import com.marvellist.core.ui.theme.White
 
 @Composable
 fun CharacterListTopBar(

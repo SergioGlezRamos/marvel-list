@@ -17,8 +17,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.marvellist.R
-import com.marvellist.ui.common.MarvelTopBar
-import com.marvellist.ui.theme.MarvelListTheme
+import com.marvellist.core.ui.common.MarvelTopBar
+import com.marvellist.core.ui.theme.MarvelListTheme
 
 @Composable
 fun AboutScreen(onBackClick: () -> Unit) {
