@@ -27,6 +27,10 @@ gradlePlugin {
             id = "marvellist.compose"
             implementationClass = "ComposeConventionPlugin"
         }
+        register("feature") {
+            id = "marvellist.feature"
+            implementationClass = "FeatureConventionPlugin"
+        }
         register("hilt") {
             id = "marvellist.hilt"
             implementationClass = "HiltConventionPlugin"

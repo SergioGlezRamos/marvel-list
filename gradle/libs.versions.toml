@@ -84,5 +84,6 @@ room = { id = "androidx.room", version.ref = "room" }
 marvellist-android-application = { id = "marvellist.android.application" }
 marvellist-android-library = { id = "marvellist.android.library" }
 marvellist-compose = { id = "marvellist.compose" }
+marvellist-feature = { id = "marvellist.feature" }
 marvellist-hilt = { id = "marvellist.hilt" }
 marvellist-jvm-library = { id = "marvellist.jvm.library" }

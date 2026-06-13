@@ -1,0 +1,4 @@
+<resources>
+    <string name="about_title">About</string>
+    <string name="about_text">This application is the result of a technical labor test. \n \n The resources used come from https://github.com/akabab/superhero-api. \n \n Application made entirely by Sergio González Ramos.</string>
+</resources>
