@@ -11,6 +11,8 @@ complexity:
 naming:
   FunctionNaming:
     ignoreAnnotated: ['Composable']
+  MatchingDeclarationName:
+    excludes: ['**/navigation/**']
 
 style:
   MagicNumber:

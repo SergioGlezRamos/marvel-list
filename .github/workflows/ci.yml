@@ -46,4 +46,4 @@ jobs:
           name: reports
           path: |
             build/reports
-            */build/reports
+            **/build/reports
