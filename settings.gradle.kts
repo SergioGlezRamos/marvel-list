@@ -16,7 +16,7 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "Marvel List"
-include(":presentation")
+include(":app")
 include(":core:data")
 include(":core:domain")
 include(":core:ui")

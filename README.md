@@ -20,18 +20,35 @@ It started in 2021 as a technical test, written with XML views, fragments and Ko
 
 ## Architecture
 
-The app follows MVVM with use cases and is split into three modules:
+The app follows MVVM with use cases and is split into modules by feature:
 
 ```mermaid
 graph TD
-    presentation --> domain
-    presentation --> data
+    app --> characters[feature:characters]
+    app --> about[feature:about]
+    app --> data[core:data]
+    app --> ui[core:ui]
+    characters --> domain[core:domain]
+    characters --> ui
+    about --> ui
     data --> domain
+    ui --> domain
 ```
 
-- **`domain`**: models, use cases and the repository interface. It is a plain Kotlin module, without Android dependencies.
-- **`data`**: Retrofit API, Room database and the repository implementation.
-- **`presentation`**: Compose screens, ViewModels and navigation. It depends on `data` only so that Hilt can put everything together.
+| Module | What it contains |
+|---|---|
+| `app` | The activity and the navigation between features |
+| `feature:characters` | List, search and detail |
+| `feature:about` | About screen |
+| `core:ui` | Theme and shared Compose components |
+| `core:domain` | Models, use cases and the repository interface. It is a plain Kotlin module, without Android dependencies |
+| `core:data` | Retrofit API, Room database and the repository implementation |
+| `build-logic` | Gradle convention plugins with the configuration shared by the modules |
+
+- The features do not know each other. Each one only exposes its navigation, and `app` connects them.
+- The features never see `core:data`. They use the interfaces of `core:domain`, and Hilt provides the implementation.
+
+An app with three screens does not need this many modules. I split it to show how I would organize it to grow.
 
 ### How the data flows
 
@@ -54,7 +71,7 @@ Each screen receives a single `UiState` (`Loading`, `Success` or `Error`), expos
 | Dependency injection | Hilt |
 | Network | Retrofit, OkHttp, kotlinx.serialization |
 | Storage | Room |
-| Build | Gradle Kotlin DSL, version catalog, KSP, R8 |
+| Build | Gradle Kotlin DSL, version catalog, convention plugins, KSP, R8 |
 | Quality | JUnit, MockWebServer, Compose UI tests, detekt with ktlint rules, GitHub Actions |
 
 ## Build and run
