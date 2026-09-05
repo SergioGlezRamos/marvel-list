@@ -7,31 +7,31 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 
 private val LightColors = lightColorScheme(
-    primary = DarkRed,
+    primary = ComicRed,
     onPrimary = White,
-    secondary = MediumGrey,
-    onSecondary = White,
-    background = White,
-    onBackground = Black,
+    secondary = ComicYellow,
+    onSecondary = Ink,
+    background = Paper,
+    onBackground = Ink,
     surface = White,
-    onSurface = Black,
-    surfaceVariant = LightGrey,
-    onSurfaceVariant = MediumGrey,
-    surfaceContainerHighest = LightGrey
+    onSurface = Ink,
+    surfaceVariant = PaperShade,
+    onSurfaceVariant = Ink,
+    outline = Ink
 )
 
 private val DarkColors = darkColorScheme(
-    primary = MarvelRed,
+    primary = ComicRed,
     onPrimary = White,
-    secondary = LightGrey,
-    onSecondary = Black,
-    background = Black,
-    onBackground = White,
-    surface = Black,
-    onSurface = White,
-    surfaceVariant = MediumGrey,
-    onSurfaceVariant = LightGrey,
-    surfaceContainerHighest = MediumGrey
+    secondary = ComicYellow,
+    onSecondary = Ink,
+    background = Night,
+    onBackground = Paper,
+    surface = NightPanel,
+    onSurface = Paper,
+    surfaceVariant = NightTrack,
+    onSurfaceVariant = Paper,
+    outline = Ink
 )
 
 @Composable
@@ -41,6 +41,7 @@ fun MarvelListTheme(
 ) {
     MaterialTheme(
         colorScheme = if (darkTheme) DarkColors else LightColors,
+        typography = ComicTypography,
         content = content
     )
 }

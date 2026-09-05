@@ -35,7 +35,7 @@ import com.marvellist.core.ui.common.MarvelTopBar
 import com.marvellist.core.ui.common.MessageContent
 import com.marvellist.core.ui.common.UiState
 import com.marvellist.core.ui.common.previewCharacter
-import com.marvellist.core.ui.theme.DarkGrey
+import com.marvellist.core.ui.theme.Ink
 import com.marvellist.core.ui.theme.MarvelListTheme
 import com.marvellist.core.ui.theme.White
 import com.marvellist.feature.characters.R
@@ -97,7 +97,7 @@ private fun Header(character: CharacterModel) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .background(DarkGrey)
+            .background(Ink)
             .padding(16.dp),
         horizontalArrangement = Arrangement.spacedBy(16.dp),
         verticalAlignment = Alignment.CenterVertically
