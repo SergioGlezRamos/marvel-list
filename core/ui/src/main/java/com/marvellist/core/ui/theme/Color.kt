@@ -16,3 +16,6 @@ val Night = Color(0xFF17152E)
 val NightPanel = Color(0xFF2A2750)
 val NightTrack = Color(0xFF3E3A6B)
 val PaperShade = Color(0xFFEFE3BC)
+
+/** Backgrounds for the panels while there is no image */
+val PanelColors = listOf(ComicBlue, ComicRed, ComicTeal, ComicPurple, ComicOrange, ComicGreen)
