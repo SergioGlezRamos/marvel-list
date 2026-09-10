@@ -29,7 +29,7 @@ class CharacterDetailScreenTest {
         setContent(UiState.Success(previewCharacter.copy(affiliations = null)))
 
         composeRule.onNodeWithText("Spider-Man").assertIsDisplayed()
-        composeRule.onNodeWithText("90").assertIsDisplayed()
+        composeRule.onNodeWithText("90").performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithText(string(R.string.character_detail_full_name, "Peter Parker"))
             .performScrollTo()
             .assertIsDisplayed()
