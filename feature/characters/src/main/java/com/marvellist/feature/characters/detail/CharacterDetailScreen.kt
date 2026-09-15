@@ -78,10 +78,10 @@ internal fun CharacterDetailScreen(
         }
     ) { innerPadding ->
         when (uiState) {
-            is UiState.Loading -> LoadingContent(Modifier.padding(innerPadding))
+            is UiState.Loading -> LoadingContent(Modifier.halftone().padding(innerPadding))
             is UiState.Error -> MessageContent(
                 message = uiState.message,
-                modifier = Modifier.padding(innerPadding)
+                modifier = Modifier.halftone().padding(innerPadding)
             )
             is UiState.Success -> CharacterDetail(
                 character = uiState.data,
