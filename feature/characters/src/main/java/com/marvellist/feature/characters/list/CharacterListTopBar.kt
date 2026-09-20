@@ -7,6 +7,7 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
@@ -27,7 +28,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import com.marvellist.core.ui.common.MarvelTopBar
-import com.marvellist.core.ui.theme.LightGrey
+import com.marvellist.core.ui.theme.Paper
 import com.marvellist.core.ui.theme.White
 import com.marvellist.feature.characters.R
 
@@ -96,6 +97,7 @@ private fun SearchField(initialQuery: String, onQueryChange: (String) -> Unit) {
         value = text,
         onValueChange = ::updateText,
         placeholder = { Text(text = stringResource(R.string.character_list_search)) },
+        textStyle = MaterialTheme.typography.bodyLarge,
         singleLine = true,
         trailingIcon = {
             if (text.isNotEmpty()) {
@@ -117,8 +119,8 @@ private fun SearchField(initialQuery: String, onQueryChange: (String) -> Unit) {
             unfocusedContainerColor = Color.Transparent,
             focusedIndicatorColor = Color.Transparent,
             unfocusedIndicatorColor = Color.Transparent,
-            focusedPlaceholderColor = LightGrey,
-            unfocusedPlaceholderColor = LightGrey,
+            focusedPlaceholderColor = Paper,
+            unfocusedPlaceholderColor = Paper,
             focusedTrailingIconColor = White,
             unfocusedTrailingIconColor = White
         ),
