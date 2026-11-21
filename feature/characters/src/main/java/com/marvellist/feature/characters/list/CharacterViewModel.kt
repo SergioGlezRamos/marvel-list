@@ -3,6 +3,7 @@ package com.marvellist.feature.characters.list
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.marvellist.core.domain.model.CharacterFilter
 import com.marvellist.core.domain.model.CharacterModel
 import com.marvellist.core.domain.usecase.ObserveCharactersUseCase
 import com.marvellist.core.domain.usecase.RefreshCharactersUseCase
@@ -35,7 +36,10 @@ internal class CharacterViewModel @Inject constructor(
 
     @OptIn(ExperimentalCoroutinesApi::class)
     val uiState: StateFlow<UiState<List<CharacterModel>>> =
-        combine(query.flatMapLatest { observeCharacters(it) }, refreshState) { characters, refresh ->
+        combine(
+            query.flatMapLatest { observeCharacters(CharacterFilter(name = it)) },
+            refreshState
+        ) { characters, refresh ->
             when {
                 characters.isNotEmpty() || query.value.isNotBlank() -> UiState.Success(characters)
                 refresh is RefreshState.Done -> UiState.Success(characters)
