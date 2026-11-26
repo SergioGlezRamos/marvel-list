@@ -4,8 +4,10 @@ import androidx.lifecycle.SavedStateHandle
 import com.marvellist.core.domain.exception.NoInternetException
 import com.marvellist.core.domain.exception.TimeoutException
 import com.marvellist.core.domain.model.CharacterModel
+import com.marvellist.core.domain.search.KeywordInterpreter
 import com.marvellist.core.domain.usecase.ObserveCharactersUseCase
 import com.marvellist.core.domain.usecase.RefreshCharactersUseCase
+import com.marvellist.core.domain.usecase.SearchCharactersUseCase
 import com.marvellist.core.ui.common.UiState
 import com.marvellist.core.ui.common.previewCharacter
 import com.marvellist.feature.characters.FakeCharacterRepository
@@ -105,7 +107,7 @@ class CharacterViewModelTest {
     ): CharacterViewModel {
         val viewModel = CharacterViewModel(
             savedStateHandle,
-            ObserveCharactersUseCase(repository),
+            SearchCharactersUseCase(ObserveCharactersUseCase(repository), KeywordInterpreter()),
             RefreshCharactersUseCase(repository)
         )
         // uiState only works while someone is collecting it

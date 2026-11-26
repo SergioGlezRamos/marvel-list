@@ -3,10 +3,9 @@ package com.marvellist.feature.characters.list
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.marvellist.core.domain.model.CharacterFilter
 import com.marvellist.core.domain.model.CharacterModel
-import com.marvellist.core.domain.usecase.ObserveCharactersUseCase
 import com.marvellist.core.domain.usecase.RefreshCharactersUseCase
+import com.marvellist.core.domain.usecase.SearchCharactersUseCase
 import com.marvellist.core.ui.common.UiState
 import com.marvellist.core.ui.common.toErrorMessage
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -17,6 +16,7 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import javax.inject.Inject
@@ -26,7 +26,7 @@ private const val QUERY_KEY = "query"
 @HiltViewModel
 internal class CharacterViewModel @Inject constructor(
     private val savedStateHandle: SavedStateHandle,
-    observeCharacters: ObserveCharactersUseCase,
+    searchCharacters: SearchCharactersUseCase,
     private val refreshCharacters: RefreshCharactersUseCase
 ) : ViewModel() {
 
@@ -37,7 +37,7 @@ internal class CharacterViewModel @Inject constructor(
     @OptIn(ExperimentalCoroutinesApi::class)
     val uiState: StateFlow<UiState<List<CharacterModel>>> =
         combine(
-            query.flatMapLatest { observeCharacters(CharacterFilter(name = it)) },
+            query.flatMapLatest { searchCharacters(it) }.map { it.characters },
             refreshState
         ) { characters, refresh ->
             when {
