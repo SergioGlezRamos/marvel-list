@@ -28,6 +28,7 @@ fun NavGraphBuilder.charactersScreens(navController: NavController, onAboutClick
             uiState = uiState,
             query = query,
             onQueryChange = viewModel::onQueryChange,
+            onFilterChange = viewModel::onFilterChange,
             onCharacterClick = { id ->
                 navController.navigate(CharacterDetailRoute(id)) { launchSingleTop = true }
             },

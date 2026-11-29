@@ -3,7 +3,10 @@ package com.marvellist.feature.characters.list
 import androidx.lifecycle.SavedStateHandle
 import com.marvellist.core.domain.exception.NoInternetException
 import com.marvellist.core.domain.exception.TimeoutException
-import com.marvellist.core.domain.model.CharacterModel
+import com.marvellist.core.domain.model.Alignment
+import com.marvellist.core.domain.model.CharacterFilter
+import com.marvellist.core.domain.model.PowerStat
+import com.marvellist.core.domain.model.SearchResult
 import com.marvellist.core.domain.search.KeywordInterpreter
 import com.marvellist.core.domain.usecase.ObserveCharactersUseCase
 import com.marvellist.core.domain.usecase.RefreshCharactersUseCase
@@ -44,7 +47,7 @@ class CharacterViewModelTest {
 
         repository.refreshGate?.complete(Unit)
 
-        assertEquals(UiState.Success(listOf(hulk, thor)), viewModel.uiState.value)
+        assertEquals(UiState.Success(SearchResult(listOf(hulk, thor))), viewModel.uiState.value)
     }
 
     @Test
@@ -64,7 +67,7 @@ class CharacterViewModelTest {
 
         val viewModel = createViewModel(repository)
 
-        assertEquals(UiState.Success(listOf(hulk)), viewModel.uiState.value)
+        assertEquals(UiState.Success(SearchResult(listOf(hulk))), viewModel.uiState.value)
     }
 
     @Test
@@ -76,7 +79,7 @@ class CharacterViewModelTest {
         repository.remoteCharacters = listOf(thor)
         viewModel.refresh()
 
-        assertEquals(UiState.Success(listOf(thor)), viewModel.uiState.value)
+        assertEquals(UiState.Success(SearchResult(listOf(thor))), viewModel.uiState.value)
     }
 
     @Test
@@ -85,10 +88,10 @@ class CharacterViewModelTest {
         val viewModel = createViewModel(repository)
 
         viewModel.onQueryChange("  tho ")
-        assertEquals(UiState.Success(listOf(thor)), viewModel.uiState.value)
+        assertEquals(UiState.Success(SearchResult(listOf(thor))), viewModel.uiState.value)
 
         viewModel.onQueryChange("nobody")
-        assertEquals(UiState.Success(emptyList<CharacterModel>()), viewModel.uiState.value)
+        assertEquals(UiState.Success(SearchResult(emptyList())), viewModel.uiState.value)
     }
 
     @Test
@@ -98,7 +101,31 @@ class CharacterViewModelTest {
         val viewModel = createViewModel(repository, SavedStateHandle(mapOf("query" to "hulk")))
 
         assertEquals("hulk", viewModel.query.value)
-        assertEquals(UiState.Success(listOf(hulk)), viewModel.uiState.value)
+        assertEquals(UiState.Success(SearchResult(listOf(hulk))), viewModel.uiState.value)
+    }
+
+    @Test
+    fun `shows the filter it understood and lets remove a part of it`() = runTest {
+        val thanos = previewCharacter.copy(
+            id = 3,
+            name = "Thanos",
+            powerStats = previewCharacter.powerStats.copy(strength = 100),
+            biography = previewCharacter.biography.copy(alignment = "bad")
+        )
+        val strongHulk = hulk.copy(powerStats = hulk.powerStats.copy(strength = 100))
+        val repository = FakeCharacterRepository().apply { remoteCharacters = listOf(strongHulk, thanos, thor) }
+        val viewModel = createViewModel(repository)
+        val filter = CharacterFilter(alignment = Alignment.BAD, highStats = setOf(PowerStat.STRENGTH))
+
+        viewModel.onQueryChange("strong villains")
+        assertEquals(UiState.Success(SearchResult(listOf(thanos), filter)), viewModel.uiState.value)
+
+        val onlyStrong = filter.copy(alignment = null)
+        viewModel.onFilterChange(onlyStrong)
+        assertEquals(UiState.Success(SearchResult(listOf(strongHulk, thanos), onlyStrong)), viewModel.uiState.value)
+
+        viewModel.onQueryChange("thor")
+        assertEquals(UiState.Success(SearchResult(listOf(thor))), viewModel.uiState.value)
     }
 
     private fun TestScope.createViewModel(

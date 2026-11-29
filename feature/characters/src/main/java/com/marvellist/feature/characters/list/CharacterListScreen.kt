@@ -35,7 +35,9 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
+import com.marvellist.core.domain.model.CharacterFilter
 import com.marvellist.core.domain.model.CharacterModel
+import com.marvellist.core.domain.model.SearchResult
 import com.marvellist.core.ui.comic.InkWidth
 import com.marvellist.core.ui.comic.comicPanel
 import com.marvellist.core.ui.comic.halftone
@@ -51,20 +53,27 @@ private const val PANEL_RATIO = 0.75f
 
 @Composable
 internal fun CharacterListScreen(
-    uiState: UiState<List<CharacterModel>>,
+    uiState: UiState<SearchResult>,
     query: String,
     onQueryChange: (String) -> Unit,
+    onFilterChange: (CharacterFilter) -> Unit,
     onCharacterClick: (Int) -> Unit,
     onAboutClick: () -> Unit,
     onRetry: () -> Unit
 ) {
     Scaffold(
         topBar = {
-            CharacterListTopBar(
-                query = query,
-                onQueryChange = onQueryChange,
-                onAboutClick = onAboutClick
-            )
+            Column {
+                CharacterListTopBar(
+                    query = query,
+                    onQueryChange = onQueryChange,
+                    onAboutClick = onAboutClick
+                )
+                val filter = (uiState as? UiState.Success)?.data?.filter
+                if (filter != null && !filter.isEmpty) {
+                    FilterChips(filter = filter, onFilterChange = onFilterChange)
+                }
+            }
         }
     ) { innerPadding ->
         val modifier = Modifier
@@ -79,11 +88,11 @@ internal fun CharacterListScreen(
                 modifier = modifier,
                 onRetry = onRetry
             )
-            is UiState.Success -> if (uiState.data.isEmpty()) {
+            is UiState.Success -> if (uiState.data.characters.isEmpty()) {
                 MessageContent(message = R.string.character_list_no_results, modifier = modifier)
             } else {
                 CharacterList(
-                    characters = uiState.data,
+                    characters = uiState.data.characters,
                     onCharacterClick = onCharacterClick,
                     contentPadding = innerPadding,
                     modifier = Modifier
@@ -184,9 +193,10 @@ private fun Caption(character: CharacterModel, modifier: Modifier = Modifier) {
 private fun CharacterListScreenPreview() {
     MarvelListTheme {
         CharacterListScreen(
-            uiState = UiState.Success(listOf(previewCharacter)),
+            uiState = UiState.Success(SearchResult(listOf(previewCharacter))),
             query = "",
             onQueryChange = {},
+            onFilterChange = {},
             onCharacterClick = {},
             onAboutClick = {},
             onRetry = {}

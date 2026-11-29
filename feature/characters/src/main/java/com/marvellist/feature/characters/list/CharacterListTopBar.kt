@@ -96,7 +96,7 @@ private fun SearchField(initialQuery: String, onQueryChange: (String) -> Unit) {
     TextField(
         value = text,
         onValueChange = ::updateText,
-        placeholder = { Text(text = stringResource(R.string.character_list_search)) },
+        placeholder = { Text(text = stringResource(R.string.character_list_search_hint)) },
         textStyle = MaterialTheme.typography.bodyLarge,
         singleLine = true,
         trailingIcon = {

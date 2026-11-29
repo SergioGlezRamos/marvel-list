@@ -8,7 +8,9 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextInput
-import com.marvellist.core.domain.model.CharacterModel
+import com.marvellist.core.domain.model.Alignment
+import com.marvellist.core.domain.model.CharacterFilter
+import com.marvellist.core.domain.model.SearchResult
 import com.marvellist.core.ui.common.UiState
 import com.marvellist.core.ui.common.previewCharacter
 import com.marvellist.core.ui.theme.MarvelListTheme
@@ -27,10 +29,11 @@ class CharacterListScreenTest {
     private val queries = mutableListOf<String>()
     private var clickedId: Int? = null
     private var hasRetried = false
+    private var changedFilter: CharacterFilter? = null
 
     @Test
     fun opensTheCharacterThatIsClicked() {
-        setContent(UiState.Success(listOf(previewCharacter.copy(id = 7, name = "Thor"))))
+        setContent(UiState.Success(SearchResult(listOf(previewCharacter.copy(id = 7, name = "Thor")))))
 
         composeRule.onNodeWithText("Thor").performClick()
 
@@ -49,14 +52,14 @@ class CharacterListScreenTest {
 
     @Test
     fun showsAMessageWhenThereAreNoResults() {
-        setContent(UiState.Success(emptyList()))
+        setContent(UiState.Success(SearchResult(emptyList())))
 
         composeRule.onNodeWithText(string(R.string.character_list_no_results)).assertIsDisplayed()
     }
 
     @Test
     fun sendsTheQueryAndClearsItWhenClosingTheSearch() {
-        setContent(UiState.Success(listOf(previewCharacter)))
+        setContent(UiState.Success(SearchResult(listOf(previewCharacter))))
 
         composeRule.onNodeWithContentDescription(string(R.string.character_list_search)).performClick()
         composeRule.onNode(hasSetTextAction()).performTextInput("thor")
@@ -66,13 +69,24 @@ class CharacterListScreenTest {
         composeRule.onNodeWithText(string(R.string.character_list_title)).assertIsDisplayed()
     }
 
-    private fun setContent(uiState: UiState<List<CharacterModel>>) {
+    @Test
+    fun removesTheFilterOfTheChipThatIsClicked() {
+        val filter = CharacterFilter(alignment = Alignment.BAD, affiliation = "Avengers")
+        setContent(UiState.Success(SearchResult(emptyList(), filter)))
+
+        composeRule.onNodeWithText("Avengers").performClick()
+
+        assertEquals(CharacterFilter(alignment = Alignment.BAD), changedFilter)
+    }
+
+    private fun setContent(uiState: UiState<SearchResult>) {
         composeRule.setContent {
             MarvelListTheme {
                 CharacterListScreen(
                     uiState = uiState,
                     query = "",
                     onQueryChange = { queries += it },
+                    onFilterChange = { changedFilter = it },
                     onCharacterClick = { clickedId = it },
                     onAboutClick = {},
                     onRetry = { hasRetried = true }

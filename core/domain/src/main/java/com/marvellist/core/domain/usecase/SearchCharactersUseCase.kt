@@ -22,8 +22,12 @@ class SearchCharactersUseCase @Inject constructor(
             if (characters.isNotEmpty() || filter == null) {
                 flowOf(SearchResult(characters))
             } else {
-                observeCharacters(filter).map { SearchResult(it, filter) }
+                invoke(filter)
             }
         }
     }
+
+    /** For a filter that is already known, like one the user has edited */
+    operator fun invoke(filter: CharacterFilter): Flow<SearchResult> =
+        observeCharacters(filter).map { SearchResult(it, filter) }
 }

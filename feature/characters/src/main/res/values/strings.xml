@@ -6,6 +6,13 @@
     <string name="character_list_close_search">Close search</string>
     <string name="character_list_clear_search">Clear search</string>
     <string name="character_list_no_results">No characters found</string>
+    <string name="character_list_search_hint">Try “strong villains”</string>
+    <string name="character_list_filter_good">Heroes</string>
+    <string name="character_list_filter_bad">Villains</string>
+    <string name="character_list_filter_neutral">Neutral</string>
+    <string name="character_list_filter_high">High %1$s</string>
+    <string name="character_list_filter_low">Low %1$s</string>
+    <string name="character_list_remove_filter">Remove filter</string>
 
     <!-- detail -->
     <string name="character_detail_title">Character details</string>
