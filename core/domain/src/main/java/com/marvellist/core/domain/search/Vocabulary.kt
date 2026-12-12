@@ -108,3 +108,6 @@ internal val Teams: Map<String, List<String>> = mapOf(
 
 private fun <T> words(meaning: T, vararg languages: String): Map<String, T> =
     languages.flatMap { it.split(" ") }.associateWith { meaning }
+
+/** The only teams an interpreter can return */
+val KnownTeams: Set<String> = Teams.keys
