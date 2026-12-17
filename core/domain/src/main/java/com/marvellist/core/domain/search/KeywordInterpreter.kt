@@ -6,8 +6,8 @@ import com.marvellist.core.domain.model.PowerStat
 import com.marvellist.core.domain.text.toPlainWords
 import javax.inject.Inject
 
-// Enough for "not very strong" or "que no son fuertes"
-private const val NEGATION_DISTANCE = 2
+// Enough for "que no sean muy fuertes"
+private const val NEGATION_DISTANCE = 3
 
 // Longer names go first, so "New Warriors" is not read as someone good at fighting
 private val TeamNames: List<Pair<String, String>> =

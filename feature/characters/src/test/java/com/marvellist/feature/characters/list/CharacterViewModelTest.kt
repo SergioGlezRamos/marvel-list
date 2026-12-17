@@ -7,12 +7,18 @@ import com.marvellist.core.domain.model.Alignment
 import com.marvellist.core.domain.model.CharacterFilter
 import com.marvellist.core.domain.model.PowerStat
 import com.marvellist.core.domain.model.SearchResult
+import com.marvellist.core.domain.search.AiInterpreter
+import com.marvellist.core.domain.search.AiStatus
+import com.marvellist.core.domain.search.Interpretation
+import com.marvellist.core.domain.search.InterpreterSource
 import com.marvellist.core.domain.search.KeywordInterpreter
+import com.marvellist.core.domain.usecase.InterpretPhraseUseCase
 import com.marvellist.core.domain.usecase.ObserveCharactersUseCase
 import com.marvellist.core.domain.usecase.RefreshCharactersUseCase
 import com.marvellist.core.domain.usecase.SearchCharactersUseCase
 import com.marvellist.core.ui.common.UiState
 import com.marvellist.core.ui.common.previewCharacter
+import com.marvellist.feature.characters.FakeAiInterpreter
 import com.marvellist.feature.characters.FakeCharacterRepository
 import com.marvellist.feature.characters.MainDispatcherRule
 import kotlinx.coroutines.CompletableDeferred
@@ -118,24 +124,71 @@ class CharacterViewModelTest {
         val filter = CharacterFilter(alignment = Alignment.BAD, highStats = setOf(PowerStat.STRENGTH))
 
         viewModel.onQueryChange("strong villains")
-        assertEquals(UiState.Success(SearchResult(listOf(thanos), filter)), viewModel.uiState.value)
+        assertEquals(UiState.Success(SearchResult(listOf(thanos), byKeywords(filter))), viewModel.uiState.value)
 
         val onlyStrong = filter.copy(alignment = null)
         viewModel.onFilterChange(onlyStrong)
-        assertEquals(UiState.Success(SearchResult(listOf(strongHulk, thanos), onlyStrong)), viewModel.uiState.value)
+        assertEquals(
+            UiState.Success(SearchResult(listOf(strongHulk, thanos), byKeywords(onlyStrong))),
+            viewModel.uiState.value
+        )
 
         viewModel.onQueryChange("thor")
         assertEquals(UiState.Success(SearchResult(listOf(thor))), viewModel.uiState.value)
     }
 
+    @Test
+    fun `asks the AI only when the search button is pressed`() = runTest {
+        val repository = FakeCharacterRepository().apply { remoteCharacters = listOf(hulk, thor) }
+        val filter = CharacterFilter(affiliation = "Avengers")
+        val viewModel = createViewModel(repository, aiInterpreter = FakeAiInterpreter(AiStatus.READY, filter))
+
+        viewModel.onQueryChange("the ones that saved the world")
+        assertEquals(UiState.Success(SearchResult(emptyList())), viewModel.uiState.value)
+
+        viewModel.onSearch()
+        val expected = SearchResult(listOf(hulk, thor), Interpretation(filter, InterpreterSource.GEMINI_NANO))
+        assertEquals(UiState.Success(expected), viewModel.uiState.value)
+    }
+
+    @Test
+    fun `does not ask the AI about a name`() = runTest {
+        val repository = FakeCharacterRepository().apply { remoteCharacters = listOf(hulk, thor) }
+        val aiInterpreter = FakeAiInterpreter(AiStatus.READY, CharacterFilter(affiliation = "Avengers"))
+        val viewModel = createViewModel(repository, aiInterpreter = aiInterpreter)
+
+        viewModel.onQueryChange("thor")
+        viewModel.onSearch()
+
+        assertEquals(UiState.Success(SearchResult(listOf(thor))), viewModel.uiState.value)
+    }
+
+    @Test
+    fun `the AI is ready after downloading it`() = runTest {
+        val viewModel = createViewModel(
+            FakeCharacterRepository(),
+            aiInterpreter = FakeAiInterpreter(AiStatus.DOWNLOADABLE)
+        )
+        assertEquals(AiState(AiStatus.DOWNLOADABLE), viewModel.aiState.value)
+
+        viewModel.onDownloadAi()
+
+        assertEquals(AiState(AiStatus.READY), viewModel.aiState.value)
+    }
+
+    private fun byKeywords(filter: CharacterFilter) = Interpretation(filter, InterpreterSource.KEYWORDS)
+
     private fun TestScope.createViewModel(
         repository: FakeCharacterRepository,
-        savedStateHandle: SavedStateHandle = SavedStateHandle()
+        savedStateHandle: SavedStateHandle = SavedStateHandle(),
+        aiInterpreter: AiInterpreter = FakeAiInterpreter()
     ): CharacterViewModel {
         val viewModel = CharacterViewModel(
             savedStateHandle,
             SearchCharactersUseCase(ObserveCharactersUseCase(repository), KeywordInterpreter()),
-            RefreshCharactersUseCase(repository)
+            RefreshCharactersUseCase(repository),
+            InterpretPhraseUseCase(aiInterpreter, KeywordInterpreter()),
+            aiInterpreter
         )
         // uiState only works while someone is collecting it
         backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) {

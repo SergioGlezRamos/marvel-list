@@ -13,6 +13,12 @@
     <string name="character_list_filter_high">High %1$s</string>
     <string name="character_list_filter_low">Low %1$s</string>
     <string name="character_list_remove_filter">Remove filter</string>
+    <string name="character_list_read_by_keywords">Understood with keywords</string>
+    <string name="character_list_read_by_ai">Understood by Gemini Nano</string>
+    <string name="character_list_ai_hint">Press search to ask Gemini Nano</string>
+    <string name="character_list_ai_reading">Gemini Nano is reading…</string>
+    <string name="character_list_ai_download">Get Gemini Nano</string>
+    <string name="character_list_ai_downloading">Downloading Gemini Nano…</string>
 
     <!-- detail -->
     <string name="character_detail_title">Character details</string>

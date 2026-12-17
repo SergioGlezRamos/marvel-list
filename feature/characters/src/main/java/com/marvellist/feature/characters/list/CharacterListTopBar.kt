@@ -36,6 +36,7 @@ import com.marvellist.feature.characters.R
 internal fun CharacterListTopBar(
     query: String,
     onQueryChange: (String) -> Unit,
+    onSearch: () -> Unit,
     onAboutClick: () -> Unit
 ) {
     var isSearching by rememberSaveable { mutableStateOf(query.isNotEmpty()) }
@@ -47,7 +48,7 @@ internal fun CharacterListTopBar(
         }
         BackHandler(onBack = closeSearch)
         MarvelTopBar(
-            title = { SearchField(initialQuery = query, onQueryChange = onQueryChange) },
+            title = { SearchField(initialQuery = query, onQueryChange = onQueryChange, onSearch = onSearch) },
             onBackClick = closeSearch,
             backDescription = stringResource(R.string.character_list_close_search)
         )
@@ -74,7 +75,7 @@ internal fun CharacterListTopBar(
 }
 
 @Composable
-private fun SearchField(initialQuery: String, onQueryChange: (String) -> Unit) {
+private fun SearchField(initialQuery: String, onQueryChange: (String) -> Unit, onSearch: () -> Unit) {
     // The text is kept here so typing never waits for the ViewModel
     var text by rememberSaveable { mutableStateOf(initialQuery) }
     var hasRequestedFocus by rememberSaveable { mutableStateOf(false) }
@@ -110,7 +111,12 @@ private fun SearchField(initialQuery: String, onQueryChange: (String) -> Unit) {
             }
         },
         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-        keyboardActions = KeyboardActions(onSearch = { focusManager.clearFocus() }),
+        keyboardActions = KeyboardActions(
+            onSearch = {
+                focusManager.clearFocus()
+                onSearch()
+            }
+        ),
         colors = TextFieldDefaults.colors(
             focusedTextColor = White,
             unfocusedTextColor = White,

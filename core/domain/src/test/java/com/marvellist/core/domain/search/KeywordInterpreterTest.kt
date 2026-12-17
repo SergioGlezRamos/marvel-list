@@ -40,7 +40,7 @@ class KeywordInterpreterTest {
         val weak = CharacterFilter(alignment = Alignment.BAD, lowStats = setOf(PowerStat.STRENGTH))
 
         assertEquals(weak, interpreter.interpret("villains who are not very strong"))
-        assertEquals(weak, interpreter.interpret("villanos que no son fuertes"))
+        assertEquals(weak, interpreter.interpret("villanos que no sean muy fuertes"))
         assertEquals(weak, interpreter.interpret("des méchants pas très forts"))
     }
 

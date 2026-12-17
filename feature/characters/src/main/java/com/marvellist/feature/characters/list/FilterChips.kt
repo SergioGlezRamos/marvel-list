@@ -1,7 +1,6 @@
 package com.marvellist.feature.characters.list
 
 import androidx.annotation.StringRes
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.FlowRow
@@ -38,10 +37,7 @@ internal fun FilterChips(
     FlowRow(
         horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
-        modifier = modifier
-            .fillMaxWidth()
-            .background(MaterialTheme.colorScheme.background)
-            .padding(horizontal = 16.dp, vertical = 12.dp)
+        modifier = modifier.fillMaxWidth()
     ) {
         filter.alignment?.let { side ->
             FilterChip(

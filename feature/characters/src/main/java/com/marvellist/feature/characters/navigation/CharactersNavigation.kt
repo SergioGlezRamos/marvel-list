@@ -24,11 +24,15 @@ fun NavGraphBuilder.charactersScreens(navController: NavController, onAboutClick
         val viewModel: CharacterViewModel = hiltViewModel()
         val uiState by viewModel.uiState.collectAsStateWithLifecycle()
         val query by viewModel.query.collectAsStateWithLifecycle()
+        val aiState by viewModel.aiState.collectAsStateWithLifecycle()
         CharacterListScreen(
             uiState = uiState,
             query = query,
+            aiState = aiState,
             onQueryChange = viewModel::onQueryChange,
+            onSearch = viewModel::onSearch,
             onFilterChange = viewModel::onFilterChange,
+            onDownloadAi = viewModel::onDownloadAi,
             onCharacterClick = { id ->
                 navController.navigate(CharacterDetailRoute(id)) { launchSingleTop = true }
             },

@@ -14,7 +14,7 @@ internal val AlignmentWords: Map<String, Alignment> =
     ) + words(
         Alignment.BAD,
         "bad evil villain villains supervillain supervillains",
-        "malo malos mala malas malvado malvados malvada malvadas villano villanos villana villanas",
+        "mal malo malos mala malas malvado malvados malvada malvadas villano villanos villana villanas",
         "mechant mechants mechante mechantes mauvais vilain vilains supermechant supermechants"
     ) + words(
         Alignment.NEUTRAL,

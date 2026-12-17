@@ -7,6 +7,8 @@ import com.marvellist.core.domain.model.PowerStat
 import com.marvellist.core.domain.model.SearchResult
 import com.marvellist.core.domain.model.character
 import com.marvellist.core.domain.repository.CharacterRepository
+import com.marvellist.core.domain.search.Interpretation
+import com.marvellist.core.domain.search.InterpreterSource
 import com.marvellist.core.domain.search.KeywordInterpreter
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
@@ -33,7 +35,10 @@ class SearchCharactersUseCaseTest {
     fun `reads the text as a phrase when nobody has that name`() = runTest {
         val filter = CharacterFilter(alignment = Alignment.BAD, highStats = setOf(PowerStat.STRENGTH))
 
-        assertEquals(SearchResult(listOf(thanos), filter), searchCharacters("strong villains").first())
+        assertEquals(
+            SearchResult(listOf(thanos), Interpretation(filter, InterpreterSource.KEYWORDS)),
+            searchCharacters("strong villains").first()
+        )
     }
 
     @Test

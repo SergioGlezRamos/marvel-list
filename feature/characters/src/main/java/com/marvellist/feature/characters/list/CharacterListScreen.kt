@@ -38,6 +38,7 @@ import coil3.compose.AsyncImage
 import com.marvellist.core.domain.model.CharacterFilter
 import com.marvellist.core.domain.model.CharacterModel
 import com.marvellist.core.domain.model.SearchResult
+import com.marvellist.core.domain.search.AiStatus
 import com.marvellist.core.ui.comic.InkWidth
 import com.marvellist.core.ui.comic.comicPanel
 import com.marvellist.core.ui.comic.halftone
@@ -55,8 +56,11 @@ private const val PANEL_RATIO = 0.75f
 internal fun CharacterListScreen(
     uiState: UiState<SearchResult>,
     query: String,
+    aiState: AiState,
     onQueryChange: (String) -> Unit,
+    onSearch: () -> Unit,
     onFilterChange: (CharacterFilter) -> Unit,
+    onDownloadAi: () -> Unit,
     onCharacterClick: (Int) -> Unit,
     onAboutClick: () -> Unit,
     onRetry: () -> Unit
@@ -67,11 +71,19 @@ internal fun CharacterListScreen(
                 CharacterListTopBar(
                     query = query,
                     onQueryChange = onQueryChange,
+                    onSearch = onSearch,
                     onAboutClick = onAboutClick
                 )
-                val filter = (uiState as? UiState.Success)?.data?.filter
-                if (filter != null && !filter.isEmpty) {
-                    FilterChips(filter = filter, onFilterChange = onFilterChange)
+                val result = (uiState as? UiState.Success)?.data
+                val interpretation = result?.interpretation?.takeUnless { it.filter.isEmpty }
+                val isUnknownText = result != null && result.characters.isEmpty() && query.isNotBlank()
+                if (interpretation != null || (isUnknownText && aiState.status != AiStatus.UNAVAILABLE)) {
+                    PhraseBar(
+                        interpretation = interpretation,
+                        aiState = aiState,
+                        onFilterChange = onFilterChange,
+                        onDownloadAi = onDownloadAi
+                    )
                 }
             }
         }
@@ -195,8 +207,11 @@ private fun CharacterListScreenPreview() {
         CharacterListScreen(
             uiState = UiState.Success(SearchResult(listOf(previewCharacter))),
             query = "",
+            aiState = AiState(),
             onQueryChange = {},
+            onSearch = {},
             onFilterChange = {},
+            onDownloadAi = {},
             onCharacterClick = {},
             onAboutClick = {},
             onRetry = {}
