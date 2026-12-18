@@ -27,6 +27,9 @@ dependencies {
     // Coroutines
     implementation(libs.kotlinx.coroutines.core)
 
+    // AI
+    implementation(libs.mlkit.genai.prompt)
+
     // Database
     implementation(libs.androidx.room.ktx)
     implementation(libs.androidx.room.runtime)
