@@ -31,7 +31,7 @@ jobs:
         run: ./gradlew detekt
 
       - name: Unit tests
-        run: ./gradlew testDebugUnitTest
+        run: ./gradlew testDebugUnitTest :core:domain:test
 
       - name: Lint
         run: ./gradlew lintDebug
@@ -46,4 +46,4 @@ jobs:
           name: reports
           path: |
             build/reports
-            */build/reports
+            **/build/reports

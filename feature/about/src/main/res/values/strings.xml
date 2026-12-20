@@ -1,0 +1,5 @@
+<resources>
+    <string name="about_title">About</string>
+    <string name="about_logo">Marvel List</string>
+    <string name="about_text">This application is the result of a technical labor test.\n\nThe resources used come from https://github.com/akabab/superhero-api.\n\nThe comic lettering is Bangers, under the SIL Open Font License.\n\nApplication made entirely by Sergio González Ramos.</string>
+</resources>

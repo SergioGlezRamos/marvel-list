@@ -1,0 +1,6 @@
+<resources>
+    <!-- Only used by the window. The UI is themed in MarvelListTheme. -->
+    <style name="Theme.MarvelList" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/paper</item>
+    </style>
+</resources>

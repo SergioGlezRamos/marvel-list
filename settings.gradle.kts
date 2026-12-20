@@ -1,4 +1,5 @@
 pluginManagement {
+    includeBuild("build-logic")
     repositories {
         google()
         mavenCentral()
@@ -15,6 +16,9 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "Marvel List"
-include(":presentation")
-include(":data")
-include(":domain")
+include(":app")
+include(":core:data")
+include(":core:domain")
+include(":core:ui")
+include(":feature:about")
+include(":feature:characters")
