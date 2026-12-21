@@ -36,6 +36,18 @@ class OfflineFirstCharacterRepositoryTest {
     }
 
     @Test
+    fun `refresh saves the Marvel characters that have an alias as publisher`() = runTest {
+        api.characters = listOf(
+            characterApiModel(id = 1, name = "Thor", publisher = "Rune King Thor"),
+            characterApiModel(id = 2, name = "Robin", publisher = "Batman II")
+        )
+
+        repository.refreshCharacters()
+
+        assertEquals(listOf("Thor"), repository.observeCharacters().first().map { it.name })
+    }
+
+    @Test
     fun `keeps the saved characters when the refresh fails`() = runTest {
         api.characters = listOf(characterApiModel(name = "Hulk"))
         repository.refreshCharacters()
