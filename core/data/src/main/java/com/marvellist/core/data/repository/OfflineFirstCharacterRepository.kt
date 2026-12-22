@@ -4,14 +4,13 @@ import com.marvellist.core.data.local.CharacterDao
 import com.marvellist.core.data.local.model.toDomainModel
 import com.marvellist.core.data.local.model.toEntity
 import com.marvellist.core.data.net.SuperheroApi
+import com.marvellist.core.data.net.model.isFromMarvel
 import com.marvellist.core.data.net.model.toDomainModel
 import com.marvellist.core.domain.model.CharacterModel
 import com.marvellist.core.domain.repository.CharacterRepository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import javax.inject.Inject
-
-private const val MARVEL_PUBLISHER = "Marvel Comics"
 
 /**
  * The database is the only source the UI reads from. The API is just used to keep it up to date.
@@ -33,7 +32,7 @@ class OfflineFirstCharacterRepository @Inject constructor(
 
     override suspend fun refreshCharacters() {
         val characters = superheroApi.getCharacterList()
-            .filter { it.biography.publisher == MARVEL_PUBLISHER }
+            .filter { it.isFromMarvel }
             .map { it.toDomainModel().toEntity() }
         characterDao.replaceAll(characters)
     }
